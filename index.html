@@ -286,7 +286,7 @@ code{font-family:var(--mono);background:var(--soft);border:1px solid var(--line)
       <p class="sub"><span data-i="exS"></span> <code>中文,English</code></p>
       <textarea id="extra" placeholder="机构,Mechanism&#10;张开,Open"></textarea>
       <label class="chk"><span data-i="vfmt"></span>
-        <select id="vfmt"><option value="both">名字 (English)</option><option value="cn">中文</option><option value="en">English</option></select>
+        <select id="vfmt"><option value="en">English</option><option value="both">名字 (English)</option><option value="cn">中文</option></select>
       </label>
       <label class="chk"><input type="checkbox" id="useMt" checked> <span data-i="useMt"></span></label>
       <label class="chk"><input type="checkbox" id="engStyle" checked> <span data-i="engStyle"></span></label>
@@ -442,9 +442,9 @@ function renderGl(){
   $('glist').innerHTML = items.map(([k,v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('') || `<div><span>${T('none')}</span></div>`;
 }
 $('gq').addEventListener('input', renderGl);
-try { $('extra').value = localStorage.getItem('kt_extra') || ''; $('vfmt').value = localStorage.getItem('kt_vfmt') || 'both'; } catch(e){}
+try { $('extra').value = localStorage.getItem('kt_extra') || ''; $('vfmt').value = localStorage.getItem('kt_vfmt2') || 'en'; } catch(e){}
 $('extra').addEventListener('input', () => { try { localStorage.setItem('kt_extra', $('extra').value); } catch(e){} });
-$('vfmt').addEventListener('change', () => { try { localStorage.setItem('kt_vfmt', $('vfmt').value); } catch(e){} });
+$('vfmt').addEventListener('change', () => { try { localStorage.setItem('kt_vfmt2', $('vfmt').value); } catch(e){} });
 
 function decode(buf){
   const b = new Uint8Array(buf);
