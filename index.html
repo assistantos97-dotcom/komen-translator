@@ -1,79 +1,141 @@
 <!DOCTYPE html>
-<html lang="ms" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Komen Translator · Sysmac</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e5262d'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EKT%3C/text%3E%3C/svg%3E">
 <style>
-:root{color-scheme:dark;--bg:#0d0e11;--side:#121317;--glass:rgba(24,26,31,.82);--soft:#1e2026;--ink:#f3f3f5;--mute:#9b9ea8;--line:#272a31;--line2:#353943;
---pri:#e5262d;--priSoft:#3a1417;--ok:#4ade80;--warn:#fbbf24;--bad:#ff5a5f;--okBg:#0f2a1a;--warnBg:#2b2410;--badBg:#2c1416;
---sh:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.38);
---glow:radial-gradient(900px 500px at 12% -10%,rgba(229,38,45,.12),transparent 60%),radial-gradient(700px 420px at 100% 0%,rgba(255,255,255,.04),transparent 60%);
---font:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;--side-w:236px}
-:root[data-theme=light]{color-scheme:light;--bg:#f2f3f5;--side:#fff;--glass:rgba(255,255,255,.92);--soft:#f6f7f9;--ink:#16181d;--mute:#5d616b;--line:#e1e3e8;--line2:#cfd2d9;
---pri:#d71920;--priSoft:#fde8e9;--ok:#15803d;--warn:#b45309;--bad:#d71920;--okBg:#e7f6ec;--warnBg:#fdf3dc;--badBg:#fdecee;
---sh:0 1px 2px rgba(16,18,24,.05),0 8px 24px rgba(16,18,24,.06);--glow:radial-gradient(900px 500px at 12% -10%,rgba(215,25,32,.06),transparent 60%)}
+:root{color-scheme:dark;--bg:#0b0c0f;--side:#121317;--glass:rgba(22,24,29,.78);--soft:#1c1e24;--ink:#f3f3f5;--mute:#9b9ea8;--line:#262930;--line2:#353943;
+--pri:#e5262d;--pri2:#ff4d52;--priSoft:#3a1417;--ok:#4ade80;--warn:#fbbf24;--bad:#ff5a5f;--okBg:#0f2a1a;--warnBg:#2b2410;--badBg:#2c1416;
+--sh:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px rgba(0,0,0,.42);
+--font:"Plus Jakarta Sans","Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;--side-w:240px}
+:root[data-theme=light]{color-scheme:light;--bg:#eef0f3;--side:#fff;--glass:rgba(255,255,255,.88);--soft:#f5f6f8;--ink:#16181d;--mute:#5d616b;--line:#e1e3e8;--line2:#cfd2d9;
+--pri:#d71920;--pri2:#ef3b41;--priSoft:#fde8e9;--ok:#15803d;--warn:#b45309;--bad:#d71920;--okBg:#e7f6ec;--warnBg:#fdf3dc;--badBg:#fdecee;
+--sh:0 1px 2px rgba(16,18,24,.05),0 10px 26px rgba(16,18,24,.08)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);background-image:var(--glow);background-attachment:fixed;color:var(--ink);font:14.5px/1.55 var(--font);padding-left:calc(var(--side-w) + 28px)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 var(--font);padding-left:calc(var(--side-w) + 28px);min-height:100vh;overflow-x:hidden}
+/* animated background */
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 18s ease-in-out infinite}
+.bgfx i:nth-child(1){width:520px;height:520px;left:-120px;top:-160px;background:radial-gradient(circle,rgba(229,38,45,.35),transparent 65%)}
+.bgfx i:nth-child(2){width:460px;height:460px;right:-140px;top:20%;background:radial-gradient(circle,rgba(255,120,60,.16),transparent 65%);animation-delay:-6s;animation-duration:22s}
+.bgfx i:nth-child(3){width:420px;height:420px;left:35%;bottom:-200px;background:radial-gradient(circle,rgba(120,140,255,.12),transparent 65%);animation-delay:-11s;animation-duration:26s}
+.bgfx::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 30% 10%,#000 20%,transparent 70%)}
+:root[data-theme=light] .bgfx::after{background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px)}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,30px) scale(1.08)}66%{transform:translate(-30px,20px) scale(.95)}}
 /* sidebar */
-.side{position:fixed;inset:14px auto 14px 14px;width:var(--side-w);background:var(--side);border:1px solid var(--line);border-radius:28px;box-shadow:0 18px 40px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:4px;padding:18px 14px 16px;z-index:50}
+.side{position:fixed;inset:14px auto 14px 14px;width:var(--side-w);background:var(--side);border:1px solid var(--line);border-radius:28px;box-shadow:0 18px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:4px;padding:18px 14px 16px;z-index:50;animation:slideIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slideIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 .brand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px;border-bottom:1px solid var(--line);margin-bottom:10px}
-.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#ff3b41,var(--pri) 55%,#8f0f14);color:#fff;display:grid;place-items:center;font:800 13px var(--font);box-shadow:0 6px 18px rgba(229,38,45,.3);flex:none}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#ff3b41,var(--pri) 55%,#8f0f14);color:#fff;display:grid;place-items:center;font:800 13px var(--font);box-shadow:0 6px 18px rgba(229,38,45,.35);flex:none;position:relative;overflow:hidden}
+.logo::after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);animation:sheen 3.6s ease-in-out infinite}
+@keyframes sheen{0%,60%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
 .bname{font-weight:800;font-size:16.5px;line-height:1.1}
 .bname small{display:block;font-weight:600;font-size:10.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
 .nav{display:flex;flex-direction:column;gap:3px}
-.nav a{display:flex;align-items:center;gap:11px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:12px;transition:background .15s,color .15s,transform .15s}
-.nav a svg{width:18px;height:18px;flex:none}
+.nav a{display:flex;align-items:center;gap:11px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:12px;transition:background .2s,color .2s,transform .2s}
+.nav a svg{width:18px;height:18px;flex:none;transition:transform .25s}
 .nav a:hover{color:var(--ink);background:var(--soft)}
-.nav a.on{color:#fff;background:var(--pri);box-shadow:0 6px 18px rgba(229,38,45,.28)}
+.nav a:hover svg{transform:scale(1.15) rotate(-6deg)}
+.nav a.on{color:#fff;background:linear-gradient(135deg,var(--pri2),var(--pri));box-shadow:0 6px 18px rgba(229,38,45,.3);animation:navGlow 2.6s ease-in-out infinite}
+@keyframes navGlow{0%,100%{box-shadow:0 6px 18px rgba(229,38,45,.25)}50%{box-shadow:0 6px 26px rgba(229,38,45,.5)}}
 .nav a:active{transform:scale(.96)}
+.lang{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.lang button{flex:1;min-height:32px;padding:0 6px;border:0;background:transparent;color:var(--mute);border-radius:9px;font:700 12.5px var(--font);cursor:pointer;transition:.2s}
+.lang button.on{background:var(--pri);color:#fff;box-shadow:0 4px 12px rgba(229,38,45,.3)}
+.lang button:not(.on):hover{color:var(--ink)}
 .sfoot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
-.pill{display:inline-flex;align-items:center;gap:7px;font:700 11.5px var(--font);color:var(--ok);background:var(--okBg);border-radius:999px;padding:5px 11px}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(74,222,128,.18)}
+.slabel{font:700 10.5px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:0 4px}
+.pill{display:inline-flex;align-items:center;gap:7px;font:700 11.5px var(--font);color:var(--ok);background:var(--okBg);border-radius:999px;padding:5px 11px;align-self:flex-start}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 .ver{font-size:11px;color:var(--mute);padding:0 4px}
 /* main */
-main{max-width:1180px;padding:22px 24px 40px 0}
-.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:22px 26px;margin-bottom:18px}
-.hero h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.4px}
-.hero h1 em{font-style:normal;color:var(--pri)}
-.hero p{margin:4px 0 0;color:var(--mute)}
-.steps{display:flex;gap:8px;flex-wrap:wrap}
-.step{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-weight:700;font-size:13px;color:var(--mute);transition:.2s}
-.step b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line2);color:var(--ink);font-size:12px}
-.step.on{color:var(--ink);border-color:var(--pri)}.step.on b{background:var(--pri);color:#fff}
-.step.done{color:var(--ok)}.step.done b{background:var(--ok);color:#06210f}
-.card{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:20px 22px;box-shadow:var(--sh);margin-bottom:18px;position:relative}
-.card h2{margin:0 0 4px;font-size:16px;font-weight:800}
+main{max-width:1200px;padding:22px 24px 40px 0}
+.card{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:20px 22px;box-shadow:var(--sh);margin-bottom:18px;position:relative;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.07) 48%,transparent 60%) no-repeat;background-size:250% 100%;background-position:150% 0}
+.card:hover{transform:translateY(-3px);box-shadow:0 24px 46px rgba(0,0,0,.34);border-color:var(--line2)}
+.card:hover::after{background-position:-60% 0;transition:background-position 1.1s ease}
+.card h2{margin:0 0 4px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 4px var(--priSoft)}
 .card .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+.rv{opacity:0;transform:translateY(16px)}
+.rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+/* hero */
+.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:26px 28px;overflow:hidden}
+.hero .glow{position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(120deg,transparent 20%,rgba(229,38,45,.9),rgba(255,140,90,.7),transparent 80%) 0 0/300% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:border 6s linear infinite;pointer-events:none}
+@keyframes border{to{background-position:300% 0}}
+.hero h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--pri2),#ff8a5b,var(--pri2));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.hero p{margin:6px 0 0;color:var(--mute);max-width:560px}
+.chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chip{font:700 11.5px var(--font);padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.chip svg{width:13px;height:13px}
+.flow{display:flex;align-items:center;gap:10px;font:700 15px var(--font)}
+.flow .cn,.flow .en{padding:10px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.flow .en{border-color:var(--pri);color:var(--pri2)}
+.flow .arr{width:46px;height:2px;background:linear-gradient(90deg,var(--line2),var(--pri));position:relative;overflow:hidden;border-radius:2px}
+.flow .arr::after{content:"";position:absolute;top:-2px;left:-30%;width:30%;height:6px;border-radius:3px;background:var(--pri2);filter:blur(2px);animation:travel 1.8s ease-in-out infinite}
+@keyframes travel{to{left:100%}}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.step{flex:1;min-width:150px;display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;font-size:13px;color:var(--mute);transition:.35s}
+.step b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line2);color:var(--ink);font-size:12.5px;flex:none;transition:.35s}
+.step.on{color:var(--ink);border-color:var(--pri);box-shadow:0 0 0 4px var(--priSoft)}
+.step.on b{background:var(--pri);color:#fff;animation:pop .5s ease}
+.step.done{color:var(--ok);border-color:rgba(74,222,128,.35)}.step.done b{background:var(--ok);color:#06210f}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
 .grid .card{margin-bottom:0}
-.drop{border:2px dashed var(--line2);border-radius:18px;padding:34px 20px;text-align:center;cursor:pointer;transition:.2s;background:var(--soft)}
+.drop{border:2px dashed var(--line2);border-radius:18px;padding:34px 20px;text-align:center;cursor:pointer;transition:.25s;background:var(--soft);position:relative;overflow:hidden}
 .drop:hover,.drop.on{border-color:var(--pri);background:var(--priSoft)}
-.drop .ic{width:52px;height:52px;margin:0 auto 10px;border-radius:16px;background:var(--pri);display:grid;place-items:center;box-shadow:0 10px 24px rgba(229,38,45,.3)}
+.drop.on{transform:scale(1.01)}
+.drop .ic{width:56px;height:56px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(135deg,var(--pri2),var(--pri));display:grid;place-items:center;box-shadow:0 10px 24px rgba(229,38,45,.35);animation:bob 2.8s ease-in-out infinite}
 .drop .ic svg{width:26px;height:26px;color:#fff}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .drop b{display:block;font-size:15.5px}
 .drop small{color:var(--mute)}
 .fname{display:none;margin-top:12px;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:600}
-.fname.show{display:flex}
+.fname.show{display:flex;animation:fadeUp .4s ease}
+.fname svg{color:var(--pri2);flex:none}
 .fname span{color:var(--mute);font-weight:500;margin-left:auto;font-size:12.5px}
-button{font:700 13.5px var(--font);min-height:42px;padding:0 18px;border-radius:12px;border:1px solid var(--pri);cursor:pointer;background:var(--pri);color:#fff;transition:filter .15s,border-color .15s,transform .1s;display:inline-flex;align-items:center;gap:8px}
-button:hover{filter:brightness(1.08)}button:active{transform:scale(.97)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+button{font:700 13.5px var(--font);min-height:42px;padding:0 18px;border-radius:12px;border:1px solid var(--pri);cursor:pointer;background:linear-gradient(135deg,var(--pri2),var(--pri));color:#fff;transition:filter .15s,border-color .15s,transform .12s,box-shadow .2s;display:inline-flex;align-items:center;gap:8px;position:relative;overflow:hidden}
+button:hover{filter:brightness(1.08);box-shadow:0 8px 20px rgba(229,38,45,.25)}button:active{transform:scale(.97)}
 button.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-button.alt:hover{border-color:var(--pri);filter:none}
-button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.alt:hover{border-color:var(--pri);filter:none;box-shadow:none}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 button svg{width:16px;height:16px}
+.rip{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);animation:rip .6s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.big{flex:1;justify-content:center;min-height:48px;font-size:15px}
-#status{margin-top:14px;font-size:13.5px;color:var(--mute);min-height:21px}
+.big{flex:1;justify-content:center;min-height:50px;font-size:15px;letter-spacing:.02em}
+.big:not(:disabled){animation:ready 2.4s ease-in-out infinite}
+@keyframes ready{0%,100%{box-shadow:0 0 0 0 rgba(229,38,45,.0)}50%{box-shadow:0 0 0 6px rgba(229,38,45,.18)}}
+.big.busy{pointer-events:none}
+.big.busy svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#status{margin-top:14px;font-size:13.5px;color:var(--mute);min-height:21px;transition:color .3s}
 #status.ok{color:var(--ok)}#status.err{color:var(--bad)}
-.bar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:8px;display:none}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3b41,var(--pri));transition:width .25s}
+.bar{height:7px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:8px;display:none;position:relative}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3b41,var(--pri),#ff8a5b);background-size:200% 100%;transition:width .3s;animation:shine 1.2s linear infinite;border-radius:4px}
+.bar.ind i{width:35%!important;animation:ind 1.3s ease-in-out infinite}
+@keyframes ind{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.kpi{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.kpi b{display:block;font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.15}
+.kpi{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:transform .25s,border-color .25s}
+.kpi:hover{transform:translateY(-2px);border-color:var(--line2)}
+.kpi b{display:block;font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1.15;font-variant-numeric:tabular-nums}
 .kpi span{color:var(--mute);font-size:12px;font-weight:600}
-.kpi.red b{color:var(--pri)}.kpi.yel b{color:var(--warn)}.kpi.grn b{color:var(--ok)}
+.kpi.red b{color:var(--pri2)}.kpi.yel b{color:var(--warn)}.kpi.grn b{color:var(--ok)}
+.ring{display:flex;align-items:center;gap:14px;margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.ring svg{width:58px;height:58px;transform:rotate(-90deg);flex:none}
+.ring circle{fill:none;stroke-width:7}
+.ring .bgc{stroke:var(--line2)}.ring .fg{stroke:var(--ok);stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:163.4;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ring b{font-size:20px;font-weight:800}
+.ring span{display:block;color:var(--mute);font-size:12px;font-weight:600}
 .note{margin-top:12px;font-size:12.5px;color:var(--mute);display:flex;gap:8px;align-items:flex-start}
 .note svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--ok)}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -81,8 +143,9 @@ button svg{width:16px;height:16px}
 .tag{font:700 11px var(--font);padding:3px 9px;border-radius:999px;white-space:nowrap}
 .tag.g{background:var(--okBg);color:var(--ok)}.tag.m{background:var(--warnBg);color:var(--warn)}.tag.x{background:var(--badBg);color:var(--bad)}
 .seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px}
-.seg button{min-height:32px;padding:0 12px;border:0;background:transparent;color:var(--mute);border-radius:9px;font-size:12.5px}
+.seg button{min-height:32px;padding:0 12px;border:0;background:transparent;color:var(--mute);border-radius:9px;font-size:12.5px;box-shadow:none}
 .seg button.on{background:var(--pri);color:#fff}
+.srch{max-width:240px}
 .tbl{max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:16px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
@@ -90,140 +153,271 @@ th{position:sticky;top:0;background:var(--side);color:var(--mute);font-size:11.5
 td.n{font-family:var(--mono);font-size:12px;color:var(--mute)}
 td.a{font-weight:600}
 tr.m td{background:rgba(251,191,36,.05)}tr.x td{background:rgba(255,90,95,.06)}
+tbody tr{animation:rowIn .45s ease both}
 tbody tr:hover td{background:var(--soft)}
-.empty{padding:30px;text-align:center;color:var(--mute)}
-textarea,input[type=search],select{width:100%;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:13px var(--mono)}
+@keyframes rowIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.empty{padding:34px;text-align:center;color:var(--mute)}
+.empty svg{width:40px;height:40px;opacity:.5;display:block;margin:0 auto 8px}
+textarea,input[type=search],select{width:100%;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:13px var(--mono);transition:border-color .2s,box-shadow .2s}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px var(--priSoft)}
 select{font:600 13px var(--font);width:auto}
 textarea{min-height:120px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-top:10px}
-.glist{max-height:240px;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:12px}
-.glist div{display:flex;justify-content:space-between;gap:10px;padding:6px 12px;border-bottom:1px solid var(--line);font-size:13px}
+label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.glist{max-height:260px;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:12px}
+.glist div{display:flex;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid var(--line);font-size:13px;transition:background .15s}
+.glist div:hover{background:var(--soft)}
 .glist div b{font-weight:600}
 .glist div span{color:var(--mute)}
-ol.help{margin:0;padding-left:20px;color:var(--mute)}ol.help li{margin:6px 0}ol.help b{color:var(--ink)}
+.help{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:s}
+.help div{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--mute);font-size:13px;position:relative;transition:transform .25s,border-color .25s}
+.help div:hover{transform:translateY(-3px);border-color:var(--pri)}
+.help div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pri);color:#fff;font:800 12px var(--font);margin-bottom:8px}
+.help b{color:var(--ink)}
 code{font-family:var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px}
+.toast{position:fixed;right:24px;bottom:24px;z-index:99;background:var(--side);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:14px;padding:12px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);font-weight:600;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;gap:10px;align-items:center;max-width:380px}
+.toast.show{transform:none}
+.toast.err{border-left-color:var(--bad)}
+.toast svg{width:20px;height:20px;color:var(--ok);flex:none}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:98}
 .hide{display:none!important}
-.fade{animation:fade .45s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (max-width:980px){body{padding-left:0}.side{display:none}main{padding:16px}.grid,.two{grid-template-columns:1fr}}
+@media (max-width:980px){body{padding-left:0}.side{position:static;width:auto;margin:12px;border-radius:20px}main{padding:0 12px 30px}.grid,.two,.help{grid-template-columns:1fr}.flow{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="bgfx"><i></i><i></i><i></i></div>
 <aside class="side">
   <div class="brand"><div class="logo">KT</div><div class="bname">Komen Translator<small>Sysmac · 中文 → EN</small></div></div>
   <nav class="nav">
-    <a href="#top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>Translate</a>
-    <a href="#gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg>Glosari</a>
-    <a href="#help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Panduan</a>
+    <a href="#top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><span data-i="navT"></span></a>
+    <a href="#gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg><span data-i="navG"></span></a>
+    <a href="#help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span data-i="navH"></span></a>
   </nav>
   <div class="sfoot">
-    <span class="pill"><i></i>Data kekal dalam PC</span>
-    <button class="alt" id="theme" style="justify-content:center">Tukar tema</button>
-    <div class="ver">v1.0 · model offline OPUS-MT zh→en</div>
+    <div class="slabel" data-i="lang"></div>
+    <div class="lang" id="lang"><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="ms">BM</button></div>
+    <span class="pill"><i></i><span data-i="local"></span></span>
+    <button class="alt" id="theme" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span data-i="theme"></span></button>
+    <div class="ver">v2.0 · OPUS-MT zh→en (offline)</div>
   </div>
 </aside>
 
 <main id="top">
-  <section class="card hero fade">
+  <section class="card hero rv">
+    <span class="glow"></span>
     <div>
-      <h1>Sysmac <em>Komen</em> Translator</h1>
-      <p>Import CSV komen dari Sysmac Studio, dan dapatkan CSV dengan English, dalam satu klik.</p>
+      <h1>Sysmac <em data-i="h1em"></em> Translator</h1>
+      <p data-i="heroP"></p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i="chip1"></span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg><span data-i="chip2"></span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i="chip3"></span></span>
+      </div>
     </div>
-    <div class="steps"><div class="step on" id="s1"><b>1</b>Import</div><div class="step" id="s2"><b>2</b>Translate</div><div class="step" id="s3"><b>3</b>Download</div></div>
+    <div class="flow"><span class="cn">使能</span><span class="arr"></span><span class="en">使能 (Enable)</span></div>
   </section>
 
+  <div class="steps rv"><div class="step on" id="s1"><b>1</b><span data-i="st1"></span></div><div class="step" id="s2"><b>2</b><span data-i="st2"></span></div><div class="step" id="s3"><b>3</b><span data-i="st3"></span></div></div>
+
   <div class="grid">
-    <section class="card fade">
-      <h2>Import fail</h2>
-      <p class="sub">Export Comments dari Sysmac Studio (.csv), kemudian seret ke sini.</p>
+    <section class="card rv">
+      <h2><span class="dot"></span><span data-i="impT"></span></h2>
+      <p class="sub" data-i="impS"></p>
       <div class="drop" id="drop">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div>
-        <b>Klik atau seret fail CSV ke sini</b>
-        <small>Contoh: TWF33 20261207_Comments.csv</small>
+        <b data-i="dropB"></b>
+        <small data-i="dropS"></small>
         <input type="file" id="file" accept=".csv,text/csv" class="hide">
       </div>
       <div class="fname" id="fname"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><b id="fn"></b><span id="fs"></span></div>
       <div class="acts">
-        <button class="big" id="run" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 3l14 9-14 9V3z"/></svg>TRANSLATE</button>
+        <button class="big" id="run" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 3l14 9-14 9V3z"/></svg><span data-i="run"></span></button>
       </div>
       <div class="acts" style="margin-top:10px">
-        <button class="alt" id="dl" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download _Done.csv</button>
-        <button class="alt" id="dlsemak" disabled>Senarai semak</button>
-        <button class="alt" id="copy" disabled>Copy semua</button>
+        <button class="alt" id="dl" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span data-i="dl"></span></button>
+        <button class="alt" id="dlsemak" disabled><span data-i="dlc"></span></button>
+        <button class="alt" id="copy" disabled><span data-i="copy"></span></button>
+        <button class="alt" id="reset" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg><span data-i="reset"></span></button>
       </div>
-      <div id="status">Pilih fail CSV untuk mula.</div>
+      <div id="status"></div>
       <div class="bar" id="bar"><i></i></div>
     </section>
 
-    <section class="card fade">
-      <h2>Ringkasan</h2>
-      <p class="sub">Keputusan fail terakhir.</p>
+    <section class="card rv">
+      <h2><span class="dot"></span><span data-i="sumT"></span></h2>
+      <p class="sub" data-i="sumS"></p>
       <div class="kpis" id="stats">
-        <div class="kpi"><b>-</b><span>Baris</span></div>
-        <div class="kpi red"><b>-</b><span>Komen diterjemah</span></div>
-        <div class="kpi grn"><b>-</b><span>Kekal English</span></div>
-        <div class="kpi yel"><b>-</b><span>Perlu semak</span></div>
+        <div class="kpi"><b data-k="rows">0</b><span data-i="k1"></span></div>
+        <div class="kpi red"><b data-k="tr">0</b><span data-i="k2"></span></div>
+        <div class="kpi grn"><b data-k="keep">0</b><span data-i="k3"></span></div>
+        <div class="kpi yel"><b data-k="chk">0</b><span data-i="k4"></span></div>
       </div>
-      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Fail diproses dalam browser anda sahaja. Tiada data projek dihantar ke internet.</div>
+      <div class="ring"><svg viewBox="0 0 60 60"><circle class="bgc" cx="30" cy="30" r="26"/><circle class="fg" id="ringFg" cx="30" cy="30" r="26"/></svg><div><b id="ringPct">0%</b><span data-i="ring"></span></div></div>
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i="note"></span></div>
     </section>
   </div>
 
-  <section class="card fade" style="margin-top:18px" id="resCard">
+  <section class="card rv" style="margin-top:18px">
     <div class="tools">
-      <div><h2>Sebelum → Selepas</h2><p class="sub" style="margin:0">Hanya baris yang berubah dipaparkan.</p></div>
-      <div class="seg" id="filt"><button class="on" data-f="all">Semua</button><button data-f="chk">Perlu semak</button></div>
+      <div><h2><span class="dot"></span><span data-i="tblT"></span></h2><p class="sub" style="margin:0" data-i="tblS"></p></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="search" id="tq" class="srch" data-ph="tq">
+        <div class="seg" id="filt"><button class="on" data-f="all"><span data-i="fAll"></span></button><button data-f="chk"><span data-i="fChk"></span></button></div>
+      </div>
     </div>
-    <div class="leg"><span class="tag g">Glosari</span>istilah tepat <span class="tag m">Mesin</span>model offline, semak sekali imbas <span class="tag x">Tiada</span>tidak diterjemah</div>
-    <div class="tbl" style="margin-top:12px"><table><thead><tr><th>Baris</th><th>Name</th><th>Sebelum</th><th>Selepas</th><th>Sumber</th></tr></thead><tbody id="tb"><tr><td colspan="5" class="empty">Belum ada fail diproses.</td></tr></tbody></table></div>
+    <div class="leg"><span class="tag g" data-i="tagG"></span><span data-i="tagGd"></span> <span class="tag m" data-i="tagM"></span><span data-i="tagMd"></span> <span class="tag x" data-i="tagX"></span><span data-i="tagXd"></span></div>
+    <div class="tbl" style="margin-top:12px"><table><thead><tr><th data-i="thR"></th><th>Name</th><th data-i="thB"></th><th data-i="thA"></th><th data-i="thS"></th></tr></thead><tbody id="tb"></tbody></table></div>
   </section>
 
   <div class="two">
-    <section class="card fade" id="gl">
-      <h2>Glosari</h2>
-      <p class="sub">Glosari utama: <b id="gcount">-</b> istilah. Glosari sentiasa diutamakan berbanding model.</p>
-      <input type="search" id="gq" placeholder="Cari istilah… contoh: 气缸 atau Cylinder">
+    <section class="card rv" id="gl">
+      <h2><span class="dot"></span><span data-i="glT"></span></h2>
+      <p class="sub"><span data-i="glS1"></span> <b id="gcount">-</b> <span data-i="glS2"></span></p>
+      <input type="search" id="gq" data-ph="gq">
       <div class="glist" id="glist"></div>
     </section>
-    <section class="card fade">
-      <h2>Istilah tambahan & tetapan</h2>
-      <p class="sub">Disimpan dalam browser ini dan mengatasi glosari utama. Satu baris: <code>中文,English</code></p>
+    <section class="card rv">
+      <h2><span class="dot"></span><span data-i="exT"></span></h2>
+      <p class="sub"><span data-i="exS"></span> <code>中文,English</code></p>
       <textarea id="extra" placeholder="机构,Mechanism&#10;张开,Open"></textarea>
-      <label class="chk">Format // V: nama variable Cina&nbsp;
-        <select id="vfmt"><option value="both">名字 (English)</option><option value="cn">Cina sahaja</option><option value="en">English sahaja</option></select>
+      <label class="chk"><span data-i="vfmt"></span>
+        <select id="vfmt"><option value="both">名字 (English)</option><option value="cn">中文</option><option value="en">English</option></select>
       </label>
-      <label class="chk"><input type="checkbox" id="useMt" checked> Guna model mesin untuk perkataan yang tiada dalam glosari</label>
+      <label class="chk"><input type="checkbox" id="useMt" checked> <span data-i="useMt"></span></label>
     </section>
   </div>
 
-  <section class="card fade" id="help">
-    <h2>Panduan</h2>
-    <ol class="help">
-      <li>Dalam <b>Sysmac Studio</b>, export Comments ke fail <b>.csv</b>.</li>
-      <li>Seret fail tu ke kotak <b>Import</b>, kemudian tekan <b>TRANSLATE</b>. Kali pertama, model (~110 MB) dimuat dahulu. Lepas tu ia lebih cepat.</li>
-      <li>Semak baris berlabel <span class="tag m">Mesin</span> atau <span class="tag x">Tiada</span> dalam jadual.</li>
-      <li>Tekan <b>Download _Done.csv</b>, kemudian import semula ke Sysmac Studio.</li>
-      <li>Kalau download disekat: tekan <b>Copy semua</b>, tampal dalam Notepad, Save As <code>nama_Done.csv</code> dengan Encoding <b>UTF-8</b>.</li>
-      <li>Istilah selalu salah? Tambah dalam <b>Istilah tambahan</b> (<code>中文,English</code>) dan tekan TRANSLATE semula.</li>
-    </ol>
+  <section class="card rv" id="help">
+    <h2><span class="dot"></span><span data-i="hT"></span></h2>
+    <p class="sub" data-i="hS"></p>
+    <div class="help"><div data-i="h1"></div><div data-i="h2"></div><div data-i="h3"></div><div data-i="h4"></div><div data-i="h5"></div><div data-i="h6"></div></div>
   </section>
 </main>
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span id="toastT"></span></div>
+<canvas class="confetti" id="cf"></canvas>
 
 <script type="module">
 const $ = id => document.getElementById(id);
+// ================= i18n =================
+const L = {
+en:{navT:'Translate',navG:'Glossary',navH:'Guide',lang:'Language',local:'Data stays on this PC',theme:'Switch theme',
+ h1em:'Comment',heroP:'Import the Comments CSV from Sysmac Studio and get every Chinese comment with English added, in one click.',
+ chip1:'Runs in your browser',chip2:'PLC glossary + offline AI',chip3:'Sysmac-ready CSV',
+ st1:'Import',st2:'Translate',st3:'Download',impT:'Import file',impS:'Export Comments from Sysmac Studio (.csv), then drop it here.',
+ dropB:'Click or drop a CSV file here',dropS:'Example: TWF33 20261207_Comments.csv',run:'TRANSLATE',dl:'Download _Done.csv',dlc:'Review list',copy:'Copy all',reset:'New file',
+ sumT:'Summary',sumS:'Result of the last file.',k1:'Rows',k2:'Comments translated',k3:'Kept (English)',k4:'Need review',ring:'Covered by glossary',
+ note:'Files are processed only in your browser. No project data is sent to the internet.',
+ tblT:'Before → After',tblS:'Only changed rows are shown.',tq:'Search table…',fAll:'All',fChk:'Need review',
+ tagG:'Glossary',tagGd:'exact term',tagM:'Machine',tagMd:'offline model, quick check',tagX:'Missing',tagXd:'not translated',
+ thR:'Row',thB:'Before',thA:'After',thS:'Source',empty:'No file processed yet.',noCn:'No Chinese comments in this file.',
+ glT:'Glossary',glS1:'Main glossary:',glS2:'terms. The glossary always wins over the model.',gq:'Search… e.g. 气缸 or Cylinder',none:'No match',
+ exT:'Extra terms & settings',exS:'Saved in this browser and override the main glossary. One per line:',vfmt:'// V: format for Chinese variable names',useMt:'Use the machine model for words not in the glossary',
+ hT:'Guide',hS:'Six steps, from Sysmac to Sysmac.',
+ h1:'In <b>Sysmac Studio</b>, export Comments to a <b>.csv</b> file.',h2:'Drop the file in <b>Import</b> and press <b>TRANSLATE</b>. The first run loads the model (~110 MB).',
+ h3:'Check rows tagged <b>Machine</b> or <b>Missing</b> in the table.',h4:'Press <b>Download _Done.csv</b> and import it back into Sysmac Studio.',
+ h5:'Download blocked? Press <b>Copy all</b>, paste into Notepad, Save As <code>name_Done.csv</code> with <b>UTF-8</b>.',h6:'Next file? Press <b>New file</b> to clear everything and start again.',
+ sPick:'Choose a CSV file to start.',sReady:'File ready. Press TRANSLATE.',sLoad:'Loading translation model: part {a}/{b} (first time only, ~110 MB)…',sLoad0:'Preparing translation model…',
+ sMt:'Model translating phrase {a}/{b} not in the glossary…',sMtFail:'Model could not load ({e}). Continuing with glossary only.',
+ sDone:'DONE · {f} · {n} comments translated · {v} variable names · {c} need review.',sErr:'ERROR: {e}',sCopy:'Copied. Paste into Notepad → Save As name_Done.csv, Encoding UTF-8.',sCopyErr:'Copy failed: {e}',
+ sNoCol:"Column 'Comment1' not found. Columns: {c}",tDone:'Translation complete!',tDl:'File downloaded',tReset:'Cleared, ready for a new file',sReset:'Cleared. Choose a new CSV file.'},
+zh:{navT:'翻译',navG:'词汇表',navH:'使用说明',lang:'语言',local:'数据仅保存在本机',theme:'切换主题',
+ h1em:'注释',heroP:'导入 Sysmac Studio 的注释 CSV，一键为所有中文注释添加英文。',
+ chip1:'在浏览器中运行',chip2:'PLC 词汇表 + 离线 AI',chip3:'可直接导入 Sysmac',
+ st1:'导入',st2:'翻译',st3:'下载',impT:'导入文件',impS:'从 Sysmac Studio 导出注释 (.csv)，然后拖到这里。',
+ dropB:'点击或拖入 CSV 文件',dropS:'例如：TWF33 20261207_Comments.csv',run:'开始翻译',dl:'下载 _Done.csv',dlc:'检查清单',copy:'全部复制',reset:'新文件',
+ sumT:'概要',sumS:'最近一次处理的结果。',k1:'行数',k2:'已翻译注释',k3:'保持英文',k4:'需要检查',ring:'词汇表覆盖率',
+ note:'文件只在您的浏览器中处理，不会上传任何项目数据。',
+ tblT:'翻译前 → 翻译后',tblS:'只显示有变化的行。',tq:'搜索表格…',fAll:'全部',fChk:'需要检查',
+ tagG:'词汇表',tagGd:'准确术语',tagM:'机器',tagMd:'离线模型，请快速检查',tagX:'缺失',tagXd:'未翻译',
+ thR:'行',thB:'翻译前',thA:'翻译后',thS:'来源',empty:'尚未处理任何文件。',noCn:'此文件中没有中文注释。',
+ glT:'词汇表',glS1:'主词汇表：',glS2:'个术语。词汇表始终优先于模型。',gq:'搜索… 例如 气缸 或 Cylinder',none:'无匹配',
+ exT:'附加术语与设置',exS:'保存在此浏览器中，并优先于主词汇表。每行一个：',vfmt:'中文变量名的 // V: 格式',useMt:'词汇表中没有的词使用机器模型翻译',
+ hT:'使用说明',hS:'六个步骤，从 Sysmac 到 Sysmac。',
+ h1:'在 <b>Sysmac Studio</b> 中将注释导出为 <b>.csv</b> 文件。',h2:'将文件拖到 <b>导入</b> 区域并点击 <b>开始翻译</b>。首次运行会加载模型（约 110 MB）。',
+ h3:'检查表格中标记为 <b>机器</b> 或 <b>缺失</b> 的行。',h4:'点击 <b>下载 _Done.csv</b>，再导入回 Sysmac Studio。',
+ h5:'无法下载？点击 <b>全部复制</b>，粘贴到记事本，另存为 <code>name_Done.csv</code>，编码选择 <b>UTF-8</b>。',h6:'下一个文件？点击 <b>新文件</b> 清除全部内容后重新开始。',
+ sPick:'请选择一个 CSV 文件开始。',sReady:'文件已就绪，请点击开始翻译。',sLoad:'正在加载翻译模型：第 {a}/{b} 部分（仅首次，约 110 MB）…',sLoad0:'正在准备翻译模型…',
+ sMt:'模型正在翻译词汇表中没有的短语 {a}/{b}…',sMtFail:'模型无法加载（{e}），仅使用词汇表继续。',
+ sDone:'完成 · {f} · 已翻译 {n} 条注释 · {v} 个变量名 · {c} 条需要检查。',sErr:'错误：{e}',sCopy:'已复制。粘贴到记事本 → 另存为 name_Done.csv，编码 UTF-8。',sCopyErr:'复制失败：{e}',
+ sNoCol:"找不到 'Comment1' 列。现有列：{c}",tDone:'翻译完成！',tDl:'文件已下载',tReset:'已清除，可以导入新文件',sReset:'已清除。请选择新的 CSV 文件。'},
+ms:{navT:'Translate',navG:'Glosari',navH:'Panduan',lang:'Bahasa',local:'Data kekal dalam PC',theme:'Tukar tema',
+ h1em:'Komen',heroP:'Import CSV komen dari Sysmac Studio, dan dapatkan CSV dengan English untuk setiap komen Cina, dalam satu klik.',
+ chip1:'Jalan dalam browser',chip2:'Glosari PLC + AI offline',chip3:'CSV sedia untuk Sysmac',
+ st1:'Import',st2:'Translate',st3:'Download',impT:'Import fail',impS:'Export Comments dari Sysmac Studio (.csv), kemudian seret ke sini.',
+ dropB:'Klik atau seret fail CSV ke sini',dropS:'Contoh: TWF33 20261207_Comments.csv',run:'TRANSLATE',dl:'Download _Done.csv',dlc:'Senarai semak',copy:'Copy semua',reset:'Fail baru',
+ sumT:'Ringkasan',sumS:'Keputusan fail terakhir.',k1:'Baris',k2:'Komen diterjemah',k3:'Kekal English',k4:'Perlu semak',ring:'Diliputi glosari',
+ note:'Fail diproses dalam browser anda sahaja. Tiada data projek dihantar ke internet.',
+ tblT:'Sebelum → Selepas',tblS:'Hanya baris yang berubah dipaparkan.',tq:'Cari dalam jadual…',fAll:'Semua',fChk:'Perlu semak',
+ tagG:'Glosari',tagGd:'istilah tepat',tagM:'Mesin',tagMd:'model offline, semak sekali imbas',tagX:'Tiada',tagXd:'tidak diterjemah',
+ thR:'Baris',thB:'Sebelum',thA:'Selepas',thS:'Sumber',empty:'Belum ada fail diproses.',noCn:'Tiada komen Cina dalam fail ini.',
+ glT:'Glosari',glS1:'Glosari utama:',glS2:'istilah. Glosari sentiasa diutamakan berbanding model.',gq:'Cari istilah… contoh: 气缸 atau Cylinder',none:'Tiada padanan',
+ exT:'Istilah tambahan & tetapan',exS:'Disimpan dalam browser ini dan mengatasi glosari utama. Satu baris:',vfmt:'Format // V: nama variable Cina',useMt:'Guna model mesin untuk perkataan yang tiada dalam glosari',
+ hT:'Panduan',hS:'Enam langkah, dari Sysmac ke Sysmac.',
+ h1:'Dalam <b>Sysmac Studio</b>, export Comments ke fail <b>.csv</b>.',h2:'Seret fail ke kotak <b>Import</b>, kemudian tekan <b>TRANSLATE</b>. Kali pertama, model (~110 MB) dimuat dahulu.',
+ h3:'Semak baris berlabel <b>Mesin</b> atau <b>Tiada</b> dalam jadual.',h4:'Tekan <b>Download _Done.csv</b>, kemudian import semula ke Sysmac Studio.',
+ h5:'Download disekat? Tekan <b>Copy semua</b>, tampal dalam Notepad, Save As <code>nama_Done.csv</code> dengan <b>UTF-8</b>.',h6:'Nak buat fail lain? Tekan <b>Fail baru</b> untuk kosongkan semua dan mula semula.',
+ sPick:'Pilih fail CSV untuk mula.',sReady:'Fail sedia. Tekan TRANSLATE.',sLoad:'Memuat model translate: bahagian {a}/{b} (kali pertama sahaja, ~110 MB)…',sLoad0:'Menyediakan model translate…',
+ sMt:'Model menterjemah frasa {a}/{b} yang tiada dalam glosari…',sMtFail:'Model tidak dapat dimuat ({e}). Teruskan dengan glosari sahaja.',
+ sDone:'SIAP · {f} · {n} komen diterjemah · {v} nama variable · {c} perlu semak.',sErr:'RALAT: {e}',sCopy:'Disalin. Tampal dalam Notepad → Save As nama_Done.csv, Encoding UTF-8.',sCopyErr:'Copy gagal: {e}',
+ sNoCol:"Kolum 'Comment1' tiada dalam fail. Kolum: {c}",tDone:'Terjemahan siap!',tDl:'Fail dimuat turun',tReset:'Dikosongkan, sedia untuk fail baru',sReset:'Dikosongkan. Pilih fail CSV baru.'}
+};
+let LANG = 'en';
+try { LANG = localStorage.getItem('kt_lang') || ((navigator.language||'').startsWith('zh') ? 'zh' : 'en'); } catch(e){}
+const T = (k, v={}) => (L[LANG][k] ?? L.en[k] ?? k).replace(/\{(\w+)\}/g, (_,x) => v[x] ?? '');
+let lastStatus = ['sPick', {}, false, ''];
+function applyLang(){
+  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
+  document.querySelectorAll('[data-i]').forEach(el => el.innerHTML = T(el.dataset.i));
+  document.querySelectorAll('[data-ph]').forEach(el => el.placeholder = T(el.dataset.ph));
+  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
+  status(...lastStatus); renderGl(); renderTable();
+}
+document.querySelectorAll('#lang button').forEach(b => b.onclick = () => { LANG = b.dataset.l; try{localStorage.setItem('kt_lang',LANG);}catch(e){} applyLang(); });
+
+// ================= UI helpers =================
+function status(key, vars={}, busy=false, cls=''){
+  lastStatus = [key, vars, busy, cls];
+  $('status').textContent = T(key, vars); $('status').className = cls;
+  $('bar').style.display = busy ? 'block' : 'none';
+}
+const prog = (p, ind=false) => { $('bar').classList.toggle('ind', ind); $('bar').firstElementChild.style.width = Math.round(p*100)+'%'; };
+const setStep = n => [1,2,3].forEach(i => { const s=$('s'+i); s.className = 'step' + (i<n ? ' done' : i===n ? ' on' : ''); });
+let toastTm;
+function toast(msg, err){ $('toastT').textContent = msg; $('toast').classList.toggle('err', !!err); $('toast').classList.add('show'); clearTimeout(toastTm); toastTm = setTimeout(() => $('toast').classList.remove('show'), 3200); }
+function countUp(el, to){ const from = +el.textContent || 0, t0 = performance.now(), d = 900;
+  const step = now => { const k = Math.min(1,(now-t0)/d), e = 1-Math.pow(1-k,3); el.textContent = Math.round(from+(to-from)*e); if (k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+function setKpis(o){ document.querySelectorAll('[data-k]').forEach(el => countUp(el, o[el.dataset.k]||0));
+  const pct = o.tr ? Math.round((o.tr - o.chk)/o.tr*100) : 0; $('ringPct').textContent = pct+'%';
+  $('ringFg').style.strokeDashoffset = 163.4*(1-pct/100); }
+function confetti(){
+  const c=$('cf'), x=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+  const cols=['#e5262d','#ff8a5b','#4ade80','#fbbf24','#ffffff'];
+  const P=Array.from({length:110},()=>({x:innerWidth*0.55,y:innerHeight*0.35,vx:(Math.random()-.5)*14,vy:Math.random()*-12-4,s:Math.random()*6+3,c:cols[Math.random()*5|0],r:Math.random()*6,vr:(Math.random()-.5)*.3}));
+  let f=0; (function tick(){ x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore();});
+    if(++f<120) requestAnimationFrame(tick); else x.clearRect(0,0,c.width,c.height); })();
+}
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const r = b.getBoundingClientRect(), s = document.createElement('span'), d = Math.max(r.width,r.height);
+  s.className='rip'; s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`; b.appendChild(s); setTimeout(()=>s.remove(),600); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.08});
+document.querySelectorAll('.rv').forEach((el,i) => { el.style.transitionDelay = (i*70)+'ms'; io.observe(el); });
+try { if (localStorage.getItem('kt_theme')==='light') document.documentElement.dataset.theme='light'; } catch(e){}
+$('theme').onclick = () => { const t = document.documentElement.dataset.theme==='light' ? 'dark' : 'light'; document.documentElement.dataset.theme=t; try{localStorage.setItem('kt_theme',t);}catch(e){} };
+document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => { document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('on')); a.classList.add('on'); }));
+
+// ================= engine =================
 const CJK = /[㐀-鿿豈-﫿]/;
 const DONE_PAT = /[㐀-鿿].*\([A-Za-z0-9][^()]*\)\s*(\/\/.*)?$/;
 const FW = {"（":"(","）":")","，":",","：":":","；":";","！":"!","？":"?","【":"[","】":"]","。":".","、":"/","　":" "};
 const fw = s => s.replace(/[（），：；！？【】。、　]/g, c => FW[c]);
 const hasCn = s => !!s && CJK.test(s);
+let BASE = {}, G = {}, MAXLEN = 1, file = null, out = null, semak = null, translator = null, VIEW = [], FILT = 'all';
 
-let BASE = {}, G = {}, MAXLEN = 1, file = null, out = null, semak = null, translator = null;
-
-// ---------- glosari ----------
 function parseGloss(txt, into){
   for (const line of txt.replace(/^﻿/,'').split(/\r?\n/)){
-    const i = line.indexOf(',');
-    if (i < 1) continue;
+    const i = line.indexOf(','); if (i < 1) continue;
     const k = line.slice(0,i).trim(), v = line.slice(i+1).trim();
     if (k && v && k !== 'Cina') into[k] = v;
   }
@@ -232,29 +426,20 @@ function parseGloss(txt, into){
 async function loadGloss(){
   const base = {};
   try { parseGloss(await (await fetch('glosari.csv',{cache:'no-cache'})).text(), base); } catch(e){}
-  $('gcount').textContent = Object.keys(base).length; BASE = base; renderGl();
-  G = parseGloss($('extra').value, base);
+  BASE = base; $('gcount').textContent = Object.keys(base).length; renderGl();
+  G = parseGloss($('extra').value, {...base});
   MAXLEN = Math.max(1, ...Object.keys(G).map(k => k.length));
 }
-try { $('extra').value = localStorage.getItem('kt_extra') || ''; $('vfmt').value = localStorage.getItem('kt_vfmt') || 'both'; } catch(e){}
-$('extra').addEventListener('input', () => { try { localStorage.setItem('kt_extra', $('extra').value); } catch(e){} });
-$('vfmt').addEventListener('change', () => { try { localStorage.setItem('kt_vfmt', $('vfmt').value); } catch(e){} });
-loadGloss();
 function renderGl(){
   const q = ($('gq').value||'').trim().toLowerCase();
   const items = Object.entries(BASE).filter(([k,v]) => !q || k.includes(q) || v.toLowerCase().includes(q)).slice(0,300);
-  $('glist').innerHTML = items.map(([k,v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('') || '<div><span>Tiada padanan</span></div>';
+  $('glist').innerHTML = items.map(([k,v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('') || `<div><span>${T('none')}</span></div>`;
 }
 $('gq').addEventListener('input', renderGl);
-const setStep = n => [1,2,3].forEach(i => { const s=$('s'+i); s.className = 'step' + (i<n ? ' done' : i===n ? ' on' : ''); });
-try { if (localStorage.getItem('kt_theme')==='light') document.documentElement.dataset.theme='light'; } catch(e){}
-$('theme').onclick = () => { const t = document.documentElement.dataset.theme==='light' ? 'dark' : 'light'; document.documentElement.dataset.theme=t; try{localStorage.setItem('kt_theme',t);}catch(e){} };
-document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => { document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('on')); a.classList.add('on'); }));
-let FILT = 'all';
-document.querySelectorAll('#filt button').forEach(b => b.onclick = () => { document.querySelectorAll('#filt button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); FILT=b.dataset.f; applyFilt(); });
-function applyFilt(){ document.querySelectorAll('#tb tr').forEach(tr => tr.style.display = (FILT==='chk' && tr.className==='g') ? 'none' : ''); }
+try { $('extra').value = localStorage.getItem('kt_extra') || ''; $('vfmt').value = localStorage.getItem('kt_vfmt') || 'both'; } catch(e){}
+$('extra').addEventListener('input', () => { try { localStorage.setItem('kt_extra', $('extra').value); } catch(e){} });
+$('vfmt').addEventListener('change', () => { try { localStorage.setItem('kt_vfmt', $('vfmt').value); } catch(e){} });
 
-// ---------- CSV ----------
 function decode(buf){
   const b = new Uint8Array(buf);
   if (b[0]===0xFF && b[1]===0xFE) return [new TextDecoder('utf-16le').decode(buf),'utf-16'];
@@ -278,17 +463,15 @@ function parseCSV(t, d){
 const cell = (v,d) => /["\r\n]/.test(v) || v.includes(d) ? '"'+v.replace(/"/g,'""')+'"' : v;
 const toCSV = (rows,d) => rows.map(r => r.map(v => cell(v,d)).join(d)).join('\r\n') + '\r\n';
 
-// ---------- terjemah ----------
 function segment(text){
   const parts=[]; let i=0; const n=text.length;
   while (i<n){
     if (!CJK.test(text[i])){ let j=i; while (j<n && !CJK.test(text[j])) j++; parts.push(['x',text.slice(i,j)]); i=j; continue; }
     let hit=null;
-    for (let L=Math.min(MAXLEN,n-i); L>0; L--){ const w=text.substr(i,L); if (G[w]){ hit=w; break; } }
+    for (let L2=Math.min(MAXLEN,n-i); L2>0; L2--){ const w=text.substr(i,L2); if (G[w]){ hit=w; break; } }
     if (hit){ parts.push(['g',hit]); i+=hit.length; }
     else { if (parts.length && parts[parts.length-1][0]==='m') parts[parts.length-1][1]+=text[i]; else parts.push(['m',text[i]]); i++; }
   }
-  // run Cina yang tidak lengkap dalam glosari -> hantar seluruh run ke model (lebih tepat dari cebisan)
   const outp=[]; let run=[];
   const flush=()=>{ if(!run.length) return; if(run.some(p=>p[0]==='m')) outp.push(['m',run.map(p=>p[1]).join('')]); else outp.push(...run); run=[]; };
   for (const p of parts){ if (p[0]==='x'){ flush(); outp.push(p); } else run.push(p); }
@@ -303,11 +486,11 @@ function compose(parts){
     else if (k==='m'){ const e=MT[t]; if (e){ w.push(e); used=true; } else { w.push('['+t+']'); miss=true; } }
     else { const s=t.trim(); if (s) w.push(s); }
   }
-  let o=w.join(' ').replace(/\s+([,.:;!?)\]])/g,'$1').replace(/([(\[])\s+/g,'$1').replace(/\s{2,}/g,' ').trim();
+  const o=w.join(' ').replace(/\s+([,.:;!?)\]])/g,'$1').replace(/([(\[])\s+/g,'$1').replace(/\s{2,}/g,' ').trim();
   return [o, miss ? 'x' : used ? 'm' : 'g'];
 }
 
-// fail model dipecah <20MB supaya muat dalam GitHub; cantum semula di sini
+// model files are split into <20 MB parts for GitHub; stitch them back here
 const _fetch = window.fetch.bind(window);
 let PARTS = null, LOADED = 0, TOTALP = 6;
 window.fetch = async (url, opt) => {
@@ -315,60 +498,54 @@ window.fetch = async (url, opt) => {
   const m = u.match(/models\/opus-mt-zh-en\/onnx\/([^/?]+\.onnx)$/);
   if (m){
     PARTS = PARTS || await (await _fetch('models/opus-mt-zh-en/onnx/parts.json')).json();
+    TOTALP = Object.values(PARTS).reduce((a,b)=>a+b.parts,0);
     const info = PARTS[m[1]];
     if (info){
       const bufs = [];
-      for (let p=0;p<info.parts;p++){ bufs.push(await (await _fetch(`models/opus-mt-zh-en/onnx/${m[1]}.part${p}`)).arrayBuffer()); LOADED++; status(`Memuat model translate: bahagian ${LOADED}/${TOTALP} siap (kali pertama sahaja, ~110 MB)...`, true); prog(LOADED/TOTALP); }
+      for (let p=0;p<info.parts;p++){ bufs.push(await (await _fetch(`models/opus-mt-zh-en/onnx/${m[1]}.part${p}`)).arrayBuffer()); LOADED++; status('sLoad',{a:LOADED,b:TOTALP},true); prog(LOADED/TOTALP); }
       return new Response(new Blob(bufs), {status:200, headers:{'Content-Length':String(info.size),'Content-Type':'application/octet-stream'}});
     }
   }
   return _fetch(url, opt);
 };
-
 async function getTranslator(){
   if (translator) return translator;
-  status('Memuat model translate (kali pertama ~110 MB, lepas tu lebih cepat)...', true);
+  status('sLoad0', {}, true); prog(0, true);
   const { pipeline, env } = await import('./lib/transformers.min.js');
-  env.allowRemoteModels = false;
-  env.allowLocalModels = true;
+  env.allowRemoteModels = false; env.allowLocalModels = true;
   env.localModelPath = new URL('models/', location.href).href;
   env.backends.onnx.wasm.wasmPaths = new URL('lib/', location.href).href;
   env.backends.onnx.wasm.numThreads = 1;
+  prog(0, false);
   translator = await pipeline('translation', 'opus-mt-zh-en', { dtype: 'q8', device: 'wasm' });
   return translator;
 }
 
-function status(t, busy, cls){ $('status').textContent = t; $('status').className = cls||''; $('bar').style.display = busy ? 'block' : 'none'; }
-function prog(p){ $('bar').firstElementChild.style.width = Math.round(p*100)+'%'; }
+const esc = s => String(s).replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+function renderTable(){
+  const q = ($('tq').value||'').trim().toLowerCase();
+  const lbl = {g:T('tagG'),m:T('tagM'),x:T('tagX')};
+  const rows = VIEW.filter(([i,n,b,a,s]) => (FILT==='all' || s!=='g') && (!q || (n+b+a).toLowerCase().includes(q)));
+  const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>';
+  $('tb').innerHTML = rows.length ? rows.slice(0,1500).map(([i,n,b,a,s],k) => `<tr class="${s}" style="animation-delay:${Math.min(k,30)*25}ms"><td class="n">${i}</td><td class="n">${esc(n)}</td><td>${esc(b)}</td><td class="a">${esc(a)}</td><td><span class="tag ${s}">${lbl[s]}</span></td></tr>`).join('')
+    : `<tr><td colspan="5" class="empty">${icon}${file && out ? T('noCn') : T('empty')}</td></tr>`;
+}
+$('tq').addEventListener('input', renderTable);
+document.querySelectorAll('#filt button').forEach(b => b.onclick = () => { document.querySelectorAll('#filt button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); FILT=b.dataset.f; renderTable(); });
 
 async function run(){
-  $('run').disabled = true; ['dl','dlsemak','copy'].forEach(b => $(b).disabled = true); setStep(2);
+  $('run').disabled = true; $('run').classList.add('busy'); ['dl','dlsemak','copy'].forEach(b => $(b).disabled = true); setStep(2);
   try{
     await loadGloss();
-function renderGl(){
-  const q = ($('gq').value||'').trim().toLowerCase();
-  const items = Object.entries(BASE).filter(([k,v]) => !q || k.includes(q) || v.toLowerCase().includes(q)).slice(0,300);
-  $('glist').innerHTML = items.map(([k,v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('') || '<div><span>Tiada padanan</span></div>';
-}
-$('gq').addEventListener('input', renderGl);
-const setStep = n => [1,2,3].forEach(i => { const s=$('s'+i); s.className = 'step' + (i<n ? ' done' : i===n ? ' on' : ''); });
-try { if (localStorage.getItem('kt_theme')==='light') document.documentElement.dataset.theme='light'; } catch(e){}
-$('theme').onclick = () => { const t = document.documentElement.dataset.theme==='light' ? 'dark' : 'light'; document.documentElement.dataset.theme=t; try{localStorage.setItem('kt_theme',t);}catch(e){} };
-document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => { document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('on')); a.classList.add('on'); }));
-let FILT = 'all';
-document.querySelectorAll('#filt button').forEach(b => b.onclick = () => { document.querySelectorAll('#filt button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); FILT=b.dataset.f; applyFilt(); });
-function applyFilt(){ document.querySelectorAll('#tb tr').forEach(tr => tr.style.display = (FILT==='chk' && tr.className==='g') ? 'none' : ''); }
-    const [txt, enc] = decode(await file.arrayBuffer());
+    const [txt] = decode(await file.arrayBuffer());
     const first = txt.split('\n',1)[0];
     const d = (first.split('\t').length > first.split(',').length) ? '\t' : ',';
     const rows = parseCSV(txt, d);
     if (rows.length && rows[rows.length-1].length===1 && rows[rows.length-1][0]==='') rows.pop();
     const hdr = rows[0].map(h => h.trim());
     const ci = hdr.indexOf('Comment1'), ni = hdr.indexOf('Name');
-    if (ci < 0) throw new Error("Kolum 'Comment1' tiada dalam fail. Kolum: " + hdr.join(', '));
+    if (ci < 0) throw new Error(T('sNoCol',{c:hdr.join(', ')}));
     const vfmt = $('vfmt').value;
-
-    // kumpul frasa untuk model
     const need = new Set();
     for (const r of rows.slice(1)){
       while (r.length < hdr.length) r.push('');
@@ -381,46 +558,40 @@ function applyFilt(){ document.querySelectorAll('#tb tr').forEach(tr => tr.style
       try{
         const tr = await getTranslator();
         for (let i=0;i<todo.length;i++){
-          status(`Model menterjemah frasa ${i+1}/${todo.length} yang tiada dalam glosari...`, true); prog(i/todo.length);
+          status('sMt',{a:i+1,b:todo.length},true); prog(i/todo.length);
           const o = await tr(todo[i], { max_new_tokens: 64 });
-          let e = (o[0].translation_text||'').trim().replace(/[.。\s]+$/,'');
+          const e = (o[0].translation_text||'').trim().replace(/[.。\s]+$/,'');
           MT[todo[i]] = e ? e[0].toUpperCase()+e.slice(1) : '';
         }
-      } catch(e){ console.error(e); status('Model tidak dapat dimuat ('+e.message+'). Teruskan dengan glosari sahaja.', false, 'err'); }
+      } catch(e){ console.error(e); status('sMtFail',{e:e.message},false,'err'); }
     }
-
-    // proses
-    const view=[], sm=[['Baris Excel','Kolum','Cina','English (cadangan)','Sumber']];
-    let nTr=0, nKeep=0, nV=0, nChk=0;
+    const sm=[['Row','Column','Chinese','English (suggested)','Source']];
+    let nTr=0, nKeep=0, nV=0, nChk=0; VIEW=[];
     rows.slice(1).forEach((r, k) => {
       const idx = k+2, c=(r[ci]||'').trim(), nm = ni>=0 ? (r[ni]||'').trim() : '';
       let res=c, src='', changed=false;
       if (hasCn(c) && !DONE_PAT.test(c)){
         const [e,s] = compose(segment(fw(c))); res = e ? `${c} (${e})` : c; src=s; nTr++; changed=true;
-        if (s!=='g'){ sm.push([idx,'Comment1',c,e, s==='x'?'TIADA':'Mesin']); nChk++; }
+        if (s!=='g'){ sm.push([idx,'Comment1',c,e, s==='x'?'MISSING':'MACHINE']); nChk++; }
       } else if (c) nKeep++;
       if (hasCn(nm)){
         let v = nm;
         if (vfmt!=='cn'){ const [e,s]=compose(segment(fw(nm))); v = vfmt==='en' ? e : `${nm} (${e})`;
-          if (s!=='g'){ sm.push([idx,'Name',nm,e, s==='x'?'TIADA':'Mesin']); nChk++; if (src!=='x') src=s; } }
+          if (s!=='g'){ sm.push([idx,'Name',nm,e, s==='x'?'MISSING':'MACHINE']); nChk++; if (src!=='x') src=s; } }
         res = res ? res + `// V:${v}` : `// V:${v}`; nV++; changed=true; src = src||'g';
       }
       r[ci] = res;
-      if (changed) view.push([idx, nm, c, res, src]);
+      if (changed) VIEW.push([idx, nm, c, res, src]);
     });
-
     out = toCSV(rows, d);
     semak = sm.length>1 ? toCSV(sm.map(r=>r.map(String)), ',') : null;
-    $('stats').innerHTML = [[rows.length-1,'Baris',''],[nTr,'Komen diterjemah','red'],[nKeep,'Kekal English','grn'],[nChk,'Perlu semak','yel']]
-      .map(([v,l,c]) => `<div class="kpi ${c} fade"><b>${v}</b><span>${l}</span></div>`).join('');
-    const esc = s => String(s).replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
-    const lbl = {g:'Glosari',m:'Mesin',x:'Tiada'};
-    $('tb').innerHTML = view.map(([i,n,b,a,s]) => `<tr class="${s}"><td class="n">${i}</td><td class="n">${esc(n)}</td><td>${esc(b)}</td><td class="a">${esc(a)}</td><td><span class="tag ${s}">${lbl[s]}</span></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Tiada komen Cina dalam fail ini.</td></tr>';
-    applyFilt(); setStep(3);
-    $('dl').disabled = false; $('copy').disabled = false; $('dlsemak').disabled = !semak;
-    status(`SIAP · ${file.name} · ${nTr} komen diterjemah · ${nV} nama variable · ${nChk} perlu semak. Tekan "Download _Done.csv".`, false, 'ok');
-  } catch(e){ console.error(e); status('RALAT: '+e.message, false, 'err'); setStep(1); }
-  $('run').disabled = false;
+    setKpis({rows:rows.length-1, tr:nTr, keep:nKeep, chk:nChk});
+    renderTable(); setStep(3);
+    $('dl').disabled = false; $('copy').disabled = false; $('dlsemak').disabled = !semak; $('reset').disabled = false;
+    status('sDone',{f:file.name,n:nTr,v:nV,c:nChk},false,'ok');
+    toast(T('tDone')); confetti();
+  } catch(e){ console.error(e); status('sErr',{e:e.message},false,'err'); setStep(1); toast(e.message, true); }
+  $('run').disabled = false; $('run').classList.remove('busy');
 }
 
 function download(text, name){
@@ -429,9 +600,16 @@ function download(text, name){
   a.download = name; document.body.appendChild(a); a.click(); a.remove();
 }
 const baseName = () => file.name.replace(/\.csv$/i,'');
-function pick(f){ if (!f) return; file=f; out=null; $('run').disabled=false; ['dl','dlsemak','copy'].forEach(b=>$(b).disabled=true);
-  $('fn').textContent=f.name; $('fs').textContent=(f.size/1024).toFixed(1)+' KB'; $('fname').classList.add('show'); setStep(2);
-  status('Fail sedia. Tekan TRANSLATE.', false); }
+function pick(f){ if (!f) return; file=f; out=null; VIEW=[]; renderTable();
+  $('run').disabled=false; ['dl','dlsemak','copy'].forEach(b=>$(b).disabled=true); $('reset').disabled=false;
+  $('fn').textContent=f.name; $('fs').textContent=(f.size/1024).toFixed(1)+' KB'; $('fname').classList.remove('show'); void $('fname').offsetWidth; $('fname').classList.add('show');
+  setStep(2); status('sReady'); }
+function resetAll(){
+  file=null; out=null; semak=null; VIEW=[]; $('file').value=''; $('tq').value='';
+  $('fname').classList.remove('show'); $('run').disabled=true; ['dl','dlsemak','copy','reset'].forEach(b=>$(b).disabled=true);
+  setKpis({rows:0,tr:0,keep:0,chk:0}); renderTable(); setStep(1); status('sReset'); toast(T('tReset'));
+  $('top').scrollIntoView({behavior:'smooth'});
+}
 
 $('drop').onclick = () => $('file').click();
 $('file').onchange = e => pick(e.target.files[0]);
@@ -439,9 +617,12 @@ $('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('on');
 $('drop').ondragleave = () => $('drop').classList.remove('on');
 $('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('on'); pick(e.dataTransfer.files[0]); };
 $('run').onclick = run;
-$('dl').onclick = () => download(out, baseName()+'_Done.csv');
-$('dlsemak').onclick = () => semak && download(semak, baseName()+'_Done_SEMAK.csv');
-$('copy').onclick = async () => { try { await navigator.clipboard.writeText(out); status('Disalin. Tampal dalam Notepad → Save As → nama_Done.csv, Encoding UTF-8.', false, 'ok'); } catch(e){ status('Copy gagal: '+e.message, false); } };
+$('dl').onclick = () => { download(out, baseName()+'_Done.csv'); toast(T('tDl')); };
+$('dlsemak').onclick = () => semak && download(semak, baseName()+'_Done_REVIEW.csv');
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(out); status('sCopy',{},false,'ok'); } catch(e){ status('sCopyErr',{e:e.message},false,'err'); } };
+$('reset').onclick = resetAll;
+
+applyLang(); loadGloss();
 </script>
 </body>
 </html>
