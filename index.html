@@ -309,7 +309,7 @@ function compose(parts){
 
 // fail model dipecah <20MB supaya muat dalam GitHub; cantum semula di sini
 const _fetch = window.fetch.bind(window);
-let PARTS = null;
+let PARTS = null, LOADED = 0, TOTALP = 6;
 window.fetch = async (url, opt) => {
   const u = typeof url === 'string' ? url : url.url;
   const m = u.match(/models\/opus-mt-zh-en\/onnx\/([^/?]+\.onnx)$/);
@@ -318,7 +318,7 @@ window.fetch = async (url, opt) => {
     const info = PARTS[m[1]];
     if (info){
       const bufs = [];
-      for (let p=0;p<info.parts;p++) bufs.push(await (await _fetch(`models/opus-mt-zh-en/onnx/${m[1]}.part${p}`)).arrayBuffer());
+      for (let p=0;p<info.parts;p++){ bufs.push(await (await _fetch(`models/opus-mt-zh-en/onnx/${m[1]}.part${p}`)).arrayBuffer()); LOADED++; status(`Memuat model translate: bahagian ${LOADED}/${TOTALP} siap (kali pertama sahaja, ~110 MB)...`, true); prog(LOADED/TOTALP); }
       return new Response(new Blob(bufs), {status:200, headers:{'Content-Length':String(info.size),'Content-Type':'application/octet-stream'}});
     }
   }
