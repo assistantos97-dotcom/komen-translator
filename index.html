@@ -64,6 +64,10 @@ main{max-width:1200px;padding:22px 24px 40px 0}
 .card .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
 .rv{opacity:0;transform:translateY(16px)}
 .rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.mem{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.mem b{font-size:20px;color:#60a5fa}.mem span{color:var(--mute);font-size:12.5px;flex:1;min-width:160px}
+.mem button{min-height:34px;padding:0 12px;font-size:12.5px}
+td.a[contenteditable]{outline:none;border-radius:6px;cursor:text}td.a[contenteditable]:hover{box-shadow:inset 0 0 0 1px var(--line2)}td.a[contenteditable]:focus{box-shadow:inset 0 0 0 2px var(--pri);background:var(--side)}
 /* hero */
 .hero{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:26px 28px;overflow:hidden}
 .hero .glow{position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(120deg,transparent 20%,rgba(229,38,45,.9),rgba(255,140,90,.7),transparent 80%) 0 0/300% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:border 6s linear infinite;pointer-events:none}
@@ -141,7 +145,7 @@ button svg{width:16px;height:16px}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .leg{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mute);align-items:center}
 .tag{font:700 11px var(--font);padding:3px 9px;border-radius:999px;white-space:nowrap}
-.tag.g{background:var(--okBg);color:var(--ok)}.tag.m{background:var(--warnBg);color:var(--warn)}.tag.x{background:var(--badBg);color:var(--bad)}
+.tag.g{background:var(--okBg);color:var(--ok)}.tag.c{background:rgba(96,165,250,.14);color:#60a5fa}.tag.m{background:var(--warnBg);color:var(--warn)}.tag.x{background:var(--badBg);color:var(--bad)}
 .seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px}
 .seg button{min-height:32px;padding:0 12px;border:0;background:transparent;color:var(--mute);border-radius:9px;font-size:12.5px;box-shadow:none}
 .seg button.on{background:var(--pri);color:#fff}
@@ -152,7 +156,7 @@ th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px soli
 th{position:sticky;top:0;background:var(--side);color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;z-index:1}
 td.n{font-family:var(--mono);font-size:12px;color:var(--mute)}
 td.a{font-weight:600}
-tr.m td{background:rgba(251,191,36,.05)}tr.x td{background:rgba(255,90,95,.06)}
+tr.c td{background:rgba(96,165,250,.04)}tr.m td{background:rgba(251,191,36,.05)}tr.x td{background:rgba(255,90,95,.06)}
 tbody tr{animation:rowIn .45s ease both}
 tbody tr:hover td{background:var(--soft)}
 @keyframes rowIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
@@ -199,7 +203,7 @@ code{font-family:var(--mono);background:var(--soft);border:1px solid var(--line)
     <div class="lang" id="lang"><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="ms">BM</button></div>
     <span class="pill"><i></i><span data-i="local"></span></span>
     <button class="alt" id="theme" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span data-i="theme"></span></button>
-    <div class="ver">v2.0 · OPUS-MT zh→en (offline)</div>
+    <div class="ver">v2.1 · OPUS-MT zh→en (offline)</div>
   </div>
 </aside>
 
@@ -266,7 +270,7 @@ code{font-family:var(--mono);background:var(--soft);border:1px solid var(--line)
         <div class="seg" id="filt"><button class="on" data-f="all"><span data-i="fAll"></span></button><button data-f="chk"><span data-i="fChk"></span></button></div>
       </div>
     </div>
-    <div class="leg"><span class="tag g" data-i="tagG"></span><span data-i="tagGd"></span> <span class="tag m" data-i="tagM"></span><span data-i="tagMd"></span> <span class="tag x" data-i="tagX"></span><span data-i="tagXd"></span></div>
+    <div class="leg"><span class="tag g" data-i="tagG"></span><span data-i="tagGd"></span> <span class="tag m" data-i="tagM"></span><span data-i="tagMd"></span> <span class="tag c" data-i="tagC"></span><span data-i="tagCd"></span> <span class="tag x" data-i="tagX"></span><span data-i="tagXd"></span> · <span data-i="editHint"></span></div>
     <div class="tbl" style="margin-top:12px"><table><thead><tr><th data-i="thR"></th><th>Name</th><th data-i="thB"></th><th data-i="thA"></th><th data-i="thS"></th></tr></thead><tbody id="tb"></tbody></table></div>
   </section>
 
@@ -285,6 +289,8 @@ code{font-family:var(--mono);background:var(--soft);border:1px solid var(--line)
         <select id="vfmt"><option value="both">名字 (English)</option><option value="cn">中文</option><option value="en">English</option></select>
       </label>
       <label class="chk"><input type="checkbox" id="useMt" checked> <span data-i="useMt"></span></label>
+      <label class="chk"><input type="checkbox" id="engStyle" checked> <span data-i="engStyle"></span></label>
+      <div class="mem"><b id="memN">0</b><span data-i="memS"></span><button class="alt" id="memExp"><span data-i="memExp"></span></button><button class="alt" id="memClr"><span data-i="memClr"></span></button></div>
     </section>
   </div>
 
@@ -301,7 +307,7 @@ code{font-family:var(--mono);background:var(--soft);border:1px solid var(--line)
 const $ = id => document.getElementById(id);
 // ================= i18n =================
 const L = {
-en:{navT:'Translate',navG:'Glossary',navH:'Guide',lang:'Language',local:'Data stays on this PC',theme:'Switch theme',
+en:{tagC:'Memory',tagCd:'saved from an earlier file, no model needed',editHint:'click any “After” cell to correct it; the fix is remembered',engStyle:'Engineering English (PLC terms, short Title Case)',memS:'phrases remembered in this browser. Remembered phrases skip the model, so the next files are faster.',memExp:'Export as glossary CSV',memClr:'Clear memory',tMemClr:'Memory cleared',tFix:'Correction saved',navT:'Translate',navG:'Glossary',navH:'Guide',lang:'Language',local:'Data stays on this PC',theme:'Switch theme',
  h1em:'Comment',heroP:'Import the Comments CSV from Sysmac Studio and get every Chinese comment with English added, in one click.',
  chip1:'Runs in your browser',chip2:'PLC glossary + offline AI',chip3:'Sysmac-ready CSV',
  st1:'Import',st2:'Translate',st3:'Download',impT:'Import file',impS:'Export Comments from Sysmac Studio (.csv), then drop it here.',
@@ -321,7 +327,7 @@ en:{navT:'Translate',navG:'Glossary',navH:'Guide',lang:'Language',local:'Data st
  sMt:'Model translating phrase {a}/{b} not in the glossary…',sMtFail:'Model could not load ({e}). Continuing with glossary only.',
  sDone:'DONE · {f} · {n} comments translated · {v} variable names · {c} need review.',sErr:'ERROR: {e}',sCopy:'Copied. Paste into Notepad → Save As name_Done.csv, Encoding UTF-8.',sCopyErr:'Copy failed: {e}',
  sNoCol:"Column 'Comment1' not found. Columns: {c}",tDone:'Translation complete!',tDl:'File downloaded',tReset:'Cleared, ready for a new file',sReset:'Cleared. Choose a new CSV file.'},
-zh:{navT:'翻译',navG:'词汇表',navH:'使用说明',lang:'语言',local:'数据仅保存在本机',theme:'切换主题',
+zh:{tagC:'记忆',tagCd:'来自之前的文件，无需模型',editHint:'点击“翻译后”单元格即可修改，修改会被记住',engStyle:'工程英文（PLC 术语，简短首字母大写）',memS:'个短语已记在此浏览器中。已记住的短语不再使用模型，下次更快。',memExp:'导出为词汇表 CSV',memClr:'清除记忆',tMemClr:'记忆已清除',tFix:'修改已保存',navT:'翻译',navG:'词汇表',navH:'使用说明',lang:'语言',local:'数据仅保存在本机',theme:'切换主题',
  h1em:'注释',heroP:'导入 Sysmac Studio 的注释 CSV，一键为所有中文注释添加英文。',
  chip1:'在浏览器中运行',chip2:'PLC 词汇表 + 离线 AI',chip3:'可直接导入 Sysmac',
  st1:'导入',st2:'翻译',st3:'下载',impT:'导入文件',impS:'从 Sysmac Studio 导出注释 (.csv)，然后拖到这里。',
@@ -341,7 +347,7 @@ zh:{navT:'翻译',navG:'词汇表',navH:'使用说明',lang:'语言',local:'数�
  sMt:'模型正在翻译词汇表中没有的短语 {a}/{b}…',sMtFail:'模型无法加载（{e}），仅使用词汇表继续。',
  sDone:'完成 · {f} · 已翻译 {n} 条注释 · {v} 个变量名 · {c} 条需要检查。',sErr:'错误：{e}',sCopy:'已复制。粘贴到记事本 → 另存为 name_Done.csv，编码 UTF-8。',sCopyErr:'复制失败：{e}',
  sNoCol:"找不到 'Comment1' 列。现有列：{c}",tDone:'翻译完成！',tDl:'文件已下载',tReset:'已清除，可以导入新文件',sReset:'已清除。请选择新的 CSV 文件。'},
-ms:{navT:'Translate',navG:'Glosari',navH:'Panduan',lang:'Bahasa',local:'Data kekal dalam PC',theme:'Tukar tema',
+ms:{tagC:'Memori',tagCd:'disimpan dari fail sebelum, tak perlu model',editHint:'klik sel “Selepas” untuk betulkan; pembetulan diingat',engStyle:'English kejuruteraan (istilah PLC, Title Case ringkas)',memS:'frasa diingat dalam browser ini. Frasa yang diingat tak guna model, jadi fail seterusnya lebih cepat.',memExp:'Export jadi CSV glosari',memClr:'Kosongkan memori',tMemClr:'Memori dikosongkan',tFix:'Pembetulan disimpan',navT:'Translate',navG:'Glosari',navH:'Panduan',lang:'Bahasa',local:'Data kekal dalam PC',theme:'Tukar tema',
  h1em:'Komen',heroP:'Import CSV komen dari Sysmac Studio, dan dapatkan CSV dengan English untuk setiap komen Cina, dalam satu klik.',
  chip1:'Jalan dalam browser',chip2:'Glosari PLC + AI offline',chip3:'CSV sedia untuk Sysmac',
  st1:'Import',st2:'Translate',st3:'Download',impT:'Import fail',impS:'Export Comments dari Sysmac Studio (.csv), kemudian seret ke sini.',
@@ -413,7 +419,7 @@ const DONE_PAT = /[㐀-鿿].*\([A-Za-z0-9][^()]*\)\s*(\/\/.*)?$/;
 const FW = {"（":"(","）":")","，":",","：":":","；":";","！":"!","？":"?","【":"[","】":"]","。":".","、":"/","　":" "};
 const fw = s => s.replace(/[（），：；！？【】。、　]/g, c => FW[c]);
 const hasCn = s => !!s && CJK.test(s);
-let BASE = {}, G = {}, MAXLEN = 1, file = null, out = null, semak = null, translator = null, VIEW = [], FILT = 'all';
+let ROWS = null, CI = -1, DELIM = ',', BASE = {}, G = {}, MAXLEN = 1, file = null, out = null, semak = null, translator = null, VIEW = [], FILT = 'all';
 
 function parseGloss(txt, into){
   for (const line of txt.replace(/^﻿/,'').split(/\r?\n/)){
@@ -479,15 +485,32 @@ function segment(text){
   return outp;
 }
 const MT = {};
+// ----- translation memory: phrases translated once are kept in this browser (no model next time) -----
+let MEM = {}; try { MEM = JSON.parse(localStorage.getItem('kt_mem') || '{}'); } catch(e){ MEM = {}; }
+const memSave = () => { try { localStorage.setItem('kt_mem', JSON.stringify(MEM)); } catch(e){} $('memN').textContent = Object.keys(MEM).length; };
+// ----- engineering English: PLC vocabulary + short Title Case -----
+const ENG = [[/\bmain axis\b/gi,'spindle'],[/\bprotective (cover|shield)\b/gi,'guard'],[/\bshields?\b/gi,'guard'],[/\b(device|equipment)\b/gi,'machine'],
+ [/\bgas (tank|cylinder)\b/gi,'cylinder'],[/\bsecurity (raster|grating)\b/gi,'safety light curtain'],[/\braster\b/gi,'light curtain'],[/\bgrating\b/gi,'light curtain'],
+ [/\b(back|return(ed)?) to (zero|origin)\b/gi,'homing'],[/\bin place\b/gi,'in position'],[/\babnormal(ity)?\b/gi,'fault'],[/\blocation\b/gi,'position'],
+ [/\blubricant\b/gi,'lubrication oil'],[/\bmaterial is present\b/gi,'material present'],[/\bclick\b/gi,'jog'],[/\bmagnetic switch\b/gi,'reed switch'],[/\bsuction nozzle\b/gi,'vacuum nozzle'],
+ [/\bstart-?up\b/gi,'start'],[/\bshut ?down\b/gi,'stop']];
+const SMALL = new Set(['a','an','and','or','of','in','on','at','to','for','by','with','while','is','not','the']);
+function engStyle(t){
+  if (!$('engStyle').checked) return t;
+  let o = ' ' + t + ' ';
+  ENG.forEach(([re, to]) => o = o.replace(re, to));
+  o = o.replace(/\s+(the|a|an)\s+/gi, ' ').replace(/\s+/g,' ').trim().replace(/[.。]+$/,'');
+  return o.split(' ').map((w,i) => (i && SMALL.has(w.toLowerCase())) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
 function compose(parts){
-  const w=[]; let used=false, miss=false;
+  const w=[]; let used=false, miss=false, mem=false;
   for (const [k,t] of parts){
     if (k==='g') w.push(G[t]);
-    else if (k==='m'){ const e=MT[t]; if (e){ w.push(e); used=true; } else { w.push('['+t+']'); miss=true; } }
+    else if (k==='m'){ const e=MT[t]; if (e){ w.push(e); used=true; } else if (MEM[t]){ w.push(MEM[t]); mem=true; } else { w.push('['+t+']'); miss=true; } }
     else { const s=t.trim(); if (s) w.push(s); }
   }
   const o=w.join(' ').replace(/\s+([,.:;!?)\]])/g,'$1').replace(/([(\[])\s+/g,'$1').replace(/\s{2,}/g,' ').trim();
-  return [o, miss ? 'x' : used ? 'm' : 'g'];
+  return [o, miss ? 'x' : used ? 'm' : mem ? 'c' : 'g'];
 }
 
 // model files are split into <20 MB parts for GitHub; stitch them back here
@@ -524,13 +547,27 @@ async function getTranslator(){
 const esc = s => String(s).replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
 function renderTable(){
   const q = ($('tq').value||'').trim().toLowerCase();
-  const lbl = {g:T('tagG'),m:T('tagM'),x:T('tagX')};
+  const lbl = {g:T('tagG'),m:T('tagM'),x:T('tagX'),c:T('tagC')};
   const rows = VIEW.filter(([i,n,b,a,s]) => (FILT==='all' || s!=='g') && (!q || (n+b+a).toLowerCase().includes(q)));
   const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>';
-  $('tb').innerHTML = rows.length ? rows.slice(0,1500).map(([i,n,b,a,s],k) => `<tr class="${s}" style="animation-delay:${Math.min(k,30)*25}ms"><td class="n">${i}</td><td class="n">${esc(n)}</td><td>${esc(b)}</td><td class="a">${esc(a)}</td><td><span class="tag ${s}">${lbl[s]}</span></td></tr>`).join('')
+  $('tb').innerHTML = rows.length ? rows.slice(0,1500).map(([i,n,b,a,s,ri],k) => `<tr class="${s}" style="animation-delay:${Math.min(k,30)*25}ms"><td class="n">${i}</td><td class="n">${esc(n)}</td><td>${esc(b)}</td><td class="a" contenteditable="plaintext-only" spellcheck="false" data-ri="${ri}">${esc(a)}</td><td><span class="tag ${s}">${lbl[s]}</span></td></tr>`).join('')
     : `<tr><td colspan="5" class="empty">${icon}${file && out ? T('noCn') : T('empty')}</td></tr>`;
 }
 $('tq').addEventListener('input', renderTable);
+// user correction: edit the "After" cell -> CSV updated + phrase remembered for next time
+$('tb').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('td.a')) { e.preventDefault(); e.target.blur(); } });
+$('tb').addEventListener('focusout', e => {
+  const td = e.target.closest('td.a'); if (!td || !ROWS) return;
+  const ri = +td.dataset.ri, v = VIEW.find(x => x[5] === ri); if (!v) return;
+  const val = td.textContent.trim(); if (!val || val === v[3]) return;
+  v[3] = val; ROWS[ri][CI] = val; out = toCSV(ROWS, DELIM);
+  const m = val.match(/^([㐀-鿿][^()]*?)\s*\(([^()]+)\)\s*$/);
+  if (m && hasCn(m[1])) { const key = fw(m[1].trim()); MEM[key] = m[2].trim(); delete MT[key]; memSave(); }
+  if (v[4] !== 'g') { v[4] = 'c'; td.parentElement.className = 'c'; td.nextElementSibling.innerHTML = `<span class="tag c">${T('tagC')}</span>`; }
+  toast(T('tFix'));
+});
+$('memExp').onclick = () => { const rows = [['Cina','English'], ...Object.entries(MEM)]; download(toCSV(rows, ','), 'glosari_tambahan.csv'); };
+$('memClr').onclick = () => { MEM = {}; memSave(); toast(T('tMemClr')); };
 document.querySelectorAll('#filt button').forEach(b => b.onclick = () => { document.querySelectorAll('#filt button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); FILT=b.dataset.f; renderTable(); });
 
 async function run(){
@@ -553,7 +590,7 @@ async function run(){
       if (hasCn(c) && !DONE_PAT.test(c)) segment(fw(c)).forEach(([k,t]) => k==='m' && need.add(t));
       if (hasCn(nm) && vfmt!=='cn') segment(fw(nm)).forEach(([k,t]) => k==='m' && need.add(t));
     }
-    const todo = [...need].filter(t => !MT[t]);
+    const todo = [...need].filter(t => !MT[t] && !MEM[t]);
     if (todo.length && $('useMt').checked){
       try{
         const tr = await getTranslator();
@@ -561,10 +598,11 @@ async function run(){
           status('sMt',{a:i+1,b:todo.length},true); prog(i/todo.length);
           const o = await tr(todo[i], { max_new_tokens: 64 });
           const e = (o[0].translation_text||'').trim().replace(/[.。\s]+$/,'');
-          MT[todo[i]] = e ? e[0].toUpperCase()+e.slice(1) : '';
+          MT[todo[i]] = e ? engStyle(e[0].toUpperCase()+e.slice(1)) : ''; if (MT[todo[i]]) MEM[todo[i]] = MT[todo[i]];
         }
       } catch(e){ console.error(e); status('sMtFail',{e:e.message},false,'err'); }
     }
+    memSave();
     const sm=[['Row','Column','Chinese','English (suggested)','Source']];
     let nTr=0, nKeep=0, nV=0, nChk=0; VIEW=[];
     rows.slice(1).forEach((r, k) => {
@@ -572,18 +610,19 @@ async function run(){
       let res=c, src='', changed=false;
       if (hasCn(c) && !DONE_PAT.test(c)){
         const [e,s] = compose(segment(fw(c))); res = e ? `${c} (${e})` : c; src=s; nTr++; changed=true;
-        if (s!=='g'){ sm.push([idx,'Comment1',c,e, s==='x'?'MISSING':'MACHINE']); nChk++; }
+        if (s==='m'||s==='x'){ sm.push([idx,'Comment1',c,e, s==='x'?'MISSING':'MACHINE']); nChk++; }
       } else if (c) nKeep++;
       if (hasCn(nm)){
         let v = nm;
         if (vfmt!=='cn'){ const [e,s]=compose(segment(fw(nm))); v = vfmt==='en' ? e : `${nm} (${e})`;
-          if (s!=='g'){ sm.push([idx,'Name',nm,e, s==='x'?'MISSING':'MACHINE']); nChk++; if (src!=='x') src=s; } }
+          if (s==='m'||s==='x'){ sm.push([idx,'Name',nm,e, s==='x'?'MISSING':'MACHINE']); nChk++; } if (src!=='x' && s!=='g') src=s; }
         res = res ? res + `// V:${v}` : `// V:${v}`; nV++; changed=true; src = src||'g';
       }
       r[ci] = res;
-      if (changed) VIEW.push([idx, nm, c, res, src]);
+      if (changed) VIEW.push([idx, nm, c, res, src, k+1]);
+      ROWS = rows; CI = ci;
     });
-    out = toCSV(rows, d);
+    DELIM = d; out = toCSV(rows, d);
     semak = sm.length>1 ? toCSV(sm.map(r=>r.map(String)), ',') : null;
     setKpis({rows:rows.length-1, tr:nTr, keep:nKeep, chk:nChk});
     renderTable(); setStep(3);
@@ -622,7 +661,7 @@ $('dlsemak').onclick = () => semak && download(semak, baseName()+'_Done_REVIEW.c
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(out); status('sCopy',{},false,'ok'); } catch(e){ status('sCopyErr',{e:e.message},false,'err'); } };
 $('reset').onclick = resetAll;
 
-applyLang(); loadGloss();
+applyLang(); loadGloss(); memSave();
 </script>
 </body>
 </html>
