@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komen Translator · Sysmac</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e5262d'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EKT%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0d0e11;--side:#121317;--glass:rgba(24,26,31,.82);--soft:#1e2026;--ink:#f3f3f5;--mute:#9b9ea8;--line:#272a31;--line2:#353943;
+--pri:#e5262d;--priSoft:#3a1417;--ok:#4ade80;--warn:#fbbf24;--bad:#ff5a5f;--okBg:#0f2a1a;--warnBg:#2b2410;--badBg:#2c1416;
+--sh:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.38);
+--glow:radial-gradient(900px 500px at 12% -10%,rgba(229,38,45,.12),transparent 60%),radial-gradient(700px 420px at 100% 0%,rgba(255,255,255,.04),transparent 60%);
+--font:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;--side-w:236px}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f3f5;--side:#fff;--glass:rgba(255,255,255,.92);--soft:#f6f7f9;--ink:#16181d;--mute:#5d616b;--line:#e1e3e8;--line2:#cfd2d9;
+--pri:#d71920;--priSoft:#fde8e9;--ok:#15803d;--warn:#b45309;--bad:#d71920;--okBg:#e7f6ec;--warnBg:#fdf3dc;--badBg:#fdecee;
+--sh:0 1px 2px rgba(16,18,24,.05),0 8px 24px rgba(16,18,24,.06);--glow:radial-gradient(900px 500px at 12% -10%,rgba(215,25,32,.06),transparent 60%)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:var(--glow);background-attachment:fixed;color:var(--ink);font:14.5px/1.55 var(--font);padding-left:calc(var(--side-w) + 28px)}
+/* sidebar */
+.side{position:fixed;inset:14px auto 14px 14px;width:var(--side-w);background:var(--side);border:1px solid var(--line);border-radius:28px;box-shadow:0 18px 40px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:4px;padding:18px 14px 16px;z-index:50}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#ff3b41,var(--pri) 55%,#8f0f14);color:#fff;display:grid;place-items:center;font:800 13px var(--font);box-shadow:0 6px 18px rgba(229,38,45,.3);flex:none}
+.bname{font-weight:800;font-size:16.5px;line-height:1.1}
+.bname small{display:block;font-weight:600;font-size:10.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav a{display:flex;align-items:center;gap:11px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:12px;transition:background .15s,color .15s,transform .15s}
+.nav a svg{width:18px;height:18px;flex:none}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.nav a.on{color:#fff;background:var(--pri);box-shadow:0 6px 18px rgba(229,38,45,.28)}
+.nav a:active{transform:scale(.96)}
+.sfoot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:7px;font:700 11.5px var(--font);color:var(--ok);background:var(--okBg);border-radius:999px;padding:5px 11px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(74,222,128,.18)}
+.ver{font-size:11px;color:var(--mute);padding:0 4px}
+/* main */
+main{max-width:1180px;padding:22px 24px 40px 0}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:22px 26px;margin-bottom:18px}
+.hero h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.4px}
+.hero h1 em{font-style:normal;color:var(--pri)}
+.hero p{margin:4px 0 0;color:var(--mute)}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-weight:700;font-size:13px;color:var(--mute);transition:.2s}
+.step b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line2);color:var(--ink);font-size:12px}
+.step.on{color:var(--ink);border-color:var(--pri)}.step.on b{background:var(--pri);color:#fff}
+.step.done{color:var(--ok)}.step.done b{background:var(--ok);color:#06210f}
+.card{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:20px 22px;box-shadow:var(--sh);margin-bottom:18px;position:relative}
+.card h2{margin:0 0 4px;font-size:16px;font-weight:800}
+.card .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.grid .card{margin-bottom:0}
+.drop{border:2px dashed var(--line2);border-radius:18px;padding:34px 20px;text-align:center;cursor:pointer;transition:.2s;background:var(--soft)}
+.drop:hover,.drop.on{border-color:var(--pri);background:var(--priSoft)}
+.drop .ic{width:52px;height:52px;margin:0 auto 10px;border-radius:16px;background:var(--pri);display:grid;place-items:center;box-shadow:0 10px 24px rgba(229,38,45,.3)}
+.drop .ic svg{width:26px;height:26px;color:#fff}
+.drop b{display:block;font-size:15.5px}
+.drop small{color:var(--mute)}
+.fname{display:none;margin-top:12px;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:600}
+.fname.show{display:flex}
+.fname span{color:var(--mute);font-weight:500;margin-left:auto;font-size:12.5px}
+button{font:700 13.5px var(--font);min-height:42px;padding:0 18px;border-radius:12px;border:1px solid var(--pri);cursor:pointer;background:var(--pri);color:#fff;transition:filter .15s,border-color .15s,transform .1s;display:inline-flex;align-items:center;gap:8px}
+button:hover{filter:brightness(1.08)}button:active{transform:scale(.97)}
+button.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+button.alt:hover{border-color:var(--pri);filter:none}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button svg{width:16px;height:16px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.big{flex:1;justify-content:center;min-height:48px;font-size:15px}
+#status{margin-top:14px;font-size:13.5px;color:var(--mute);min-height:21px}
+#status.ok{color:var(--ok)}#status.err{color:var(--bad)}
+.bar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:8px;display:none}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3b41,var(--pri));transition:width .25s}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.15}
+.kpi span{color:var(--mute);font-size:12px;font-weight:600}
+.kpi.red b{color:var(--pri)}.kpi.yel b{color:var(--warn)}.kpi.grn b{color:var(--ok)}
+.note{margin-top:12px;font-size:12.5px;color:var(--mute);display:flex;gap:8px;align-items:flex-start}
+.note svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--ok)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.leg{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mute);align-items:center}
+.tag{font:700 11px var(--font);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.g{background:var(--okBg);color:var(--ok)}.tag.m{background:var(--warnBg);color:var(--warn)}.tag.x{background:var(--badBg);color:var(--bad)}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{min-height:32px;padding:0 12px;border:0;background:transparent;color:var(--mute);border-radius:9px;font-size:12.5px}
+.seg button.on{background:var(--pri);color:#fff}
+.tbl{max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--side);color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;z-index:1}
+td.n{font-family:var(--mono);font-size:12px;color:var(--mute)}
+td.a{font-weight:600}
+tr.m td{background:rgba(251,191,36,.05)}tr.x td{background:rgba(255,90,95,.06)}
+tbody tr:hover td{background:var(--soft)}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+textarea,input[type=search],select{width:100%;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:13px var(--mono)}
+select{font:600 13px var(--font);width:auto}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-top:10px}
+.glist{max-height:240px;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:12px}
+.glist div{display:flex;justify-content:space-between;gap:10px;padding:6px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.glist div b{font-weight:600}
+.glist div span{color:var(--mute)}
+ol.help{margin:0;padding-left:20px;color:var(--mute)}ol.help li{margin:6px 0}ol.help b{color:var(--ink)}
+code{font-family:var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px}
+.hide{display:none!important}
+.fade{animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:980px){body{padding-left:0}.side{display:none}main{padding:16px}.grid,.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><div class="logo">KT</div><div class="bname">Komen Translator<small>Sysmac · 中文 → EN</small></div></div>
+  <nav class="nav">
+    <a href="#top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>Translate</a>
+    <a href="#gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg>Glosari</a>
+    <a href="#help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Panduan</a>
+  </nav>
+  <div class="sfoot">
+    <span class="pill"><i></i>Data kekal dalam PC</span>
+    <button class="alt" id="theme" style="justify-content:center">Tukar tema</button>
+    <div class="ver">v1.0 · model offline OPUS-MT zh→en</div>
+  </div>
+</aside>
+
+<main id="top">
+  <section class="card hero fade">
+    <div>
+      <h1>Sysmac <em>Komen</em> Translator</h1>
+      <p>Import CSV komen dari Sysmac Studio, dan dapatkan CSV dengan English, dalam satu klik.</p>
+    </div>
+    <div class="steps"><div class="step on" id="s1"><b>1</b>Import</div><div class="step" id="s2"><b>2</b>Translate</div><div class="step" id="s3"><b>3</b>Download</div></div>
+  </section>
+
+  <div class="grid">
+    <section class="card fade">
+      <h2>Import fail</h2>
+      <p class="sub">Export Comments dari Sysmac Studio (.csv), kemudian seret ke sini.</p>
+      <div class="drop" id="drop">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div>
+        <b>Klik atau seret fail CSV ke sini</b>
+        <small>Contoh: TWF33 20261207_Comments.csv</small>
+        <input type="file" id="file" accept=".csv,text/csv" class="hide">
+      </div>
+      <div class="fname" id="fname"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><b id="fn"></b><span id="fs"></span></div>
+      <div class="acts">
+        <button class="big" id="run" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 3l14 9-14 9V3z"/></svg>TRANSLATE</button>
+      </div>
+      <div class="acts" style="margin-top:10px">
+        <button class="alt" id="dl" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download _Done.csv</button>
+        <button class="alt" id="dlsemak" disabled>Senarai semak</button>
+        <button class="alt" id="copy" disabled>Copy semua</button>
+      </div>
+      <div id="status">Pilih fail CSV untuk mula.</div>
+      <div class="bar" id="bar"><i></i></div>
+    </section>
+
+    <section class="card fade">
+      <h2>Ringkasan</h2>
+      <p class="sub">Keputusan fail terakhir.</p>
+      <div class="kpis" id="stats">
+        <div class="kpi"><b>-</b><span>Baris</span></div>
+        <div class="kpi red"><b>-</b><span>Komen diterjemah</span></div>
+        <div class="kpi grn"><b>-</b><span>Kekal English</span></div>
+        <div class="kpi yel"><b>-</b><span>Perlu semak</span></div>
+      </div>
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Fail diproses dalam browser anda sahaja. Tiada data projek dihantar ke internet.</div>
+    </section>
+  </div>
+
+  <section class="card fade" style="margin-top:18px" id="resCard">
+    <div class="tools">
+      <div><h2>Sebelum → Selepas</h2><p class="sub" style="margin:0">Hanya baris yang berubah dipaparkan.</p></div>
+      <div class="seg" id="filt"><button class="on" data-f="all">Semua</button><button data-f="chk">Perlu semak</button></div>
+    </div>
+    <div class="leg"><span class="tag g">Glosari</span>istilah tepat <span class="tag m">Mesin</span>model offline, semak sekali imbas <span class="tag x">Tiada</span>tidak diterjemah</div>
+    <div class="tbl" style="margin-top:12px"><table><thead><tr><th>Baris</th><th>Name</th><th>Sebelum</th><th>Selepas</th><th>Sumber</th></tr></thead><tbody id="tb"><tr><td colspan="5" class="empty">Belum ada fail diproses.</td></tr></tbody></table></div>
+  </section>
+
+  <div class="two">
+    <section class="card fade" id="gl">
+      <h2>Glosari</h2>
+      <p class="sub">Glosari utama: <b id="gcount">-</b> istilah. Glosari sentiasa diutamakan berbanding model.</p>
+      <input type="search" id="gq" placeholder="Cari istilah… contoh: 气缸 atau Cylinder">
+      <div class="glist" id="glist"></div>
+    </section>
+    <section class="card fade">
+      <h2>Istilah tambahan & tetapan</h2>
+      <p class="sub">Disimpan dalam browser ini dan mengatasi glosari utama. Satu baris: <code>中文,English</code></p>
+      <textarea id="extra" placeholder="机构,Mechanism&#10;张开,Open"></textarea>
+      <label class="chk">Format // V: nama variable Cina&nbsp;
+        <select id="vfmt"><option value="both">名字 (English)</option><option value="cn">Cina sahaja</option><option value="en">English sahaja</option></select>
+      </label>
+      <label class="chk"><input type="checkbox" id="useMt" checked> Guna model mesin untuk perkataan yang tiada dalam glosari</label>
+    </section>
+  </div>
+
+  <section class="card fade" id="help">
+    <h2>Panduan</h2>
+    <ol class="help">
+      <li>Dalam <b>Sysmac Studio</b>, export Comments ke fail <b>.csv</b>.</li>
+      <li>Seret fail tu ke kotak <b>Import</b>, kemudian tekan <b>TRANSLATE</b>. Kali pertama, model (~110 MB) dimuat dahulu. Lepas tu ia lebih cepat.</li>
+      <li>Semak baris berlabel <span class="tag m">Mesin</span> atau <span class="tag x">Tiada</span> dalam jadual.</li>
+      <li>Tekan <b>Download _Done.csv</b>, kemudian import semula ke Sysmac Studio.</li>
+      <li>Kalau download disekat: tekan <b>Copy semua</b>, tampal dalam Notepad, Save As <code>nama_Done.csv</code> dengan Encoding <b>UTF-8</b>.</li>
+      <li>Istilah selalu salah? Tambah dalam <b>Istilah tambahan</b> (<code>中文,English</code>) dan tekan TRANSLATE semula.</li>
+    </ol>
+  </section>
+</main>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const CJK = /[㐀-鿿豈-﫿]/;
+const DONE_PAT = /[㐀-鿿].*\([A-Za-z0-9][^()]*\)\s*(\/\/.*)?$/;
+const FW = {"（":"(","）":")","，":",","：":":","；":";","！":"!","？":"?","【":"[","】":"]","。":".","、":"/","　":" "};
+const fw = s => s.replace(/[（），：；！？【】。、　]/g, c => FW[c]);
+const hasCn = s => !!s && CJK.test(s);
+
+let BASE = {}, G = {}, MAXLEN = 1, file = null, out = null, semak = null, translator = null;
+
+// ---------- glosari ----------
+function parseGloss(txt, into){
+  for (const line of txt.replace(/^﻿/,'').split(/\r?\n/)){
+    const i = line.indexOf(',');
+    if (i < 1) continue;
+    const k = line.slice(0,i).trim(), v = line.slice(i+1).trim();
+    if (k && v && k !== 'Cina') into[k] = v;
+  }
+  return into;
+}
+async function loadGloss(){
+  const base = {};
+  try { parseGloss(await (await fetch('glosari.csv',{cache:'no-cache'})).text(), base); } catch(e){}
+  $('gcount').textContent = Object.keys(base).length; BASE = base; renderGl();
+  G = parseGloss($('extra').value, base);
+  MAXLEN = Math.max(1, ...Object.keys(G).map(k => k.length));
+}
+try { $('extra').value = localStorage.getItem('kt_extra') || ''; $('vfmt').value = localStorage.getItem('kt_vfmt') || 'both'; } catch(e){}
+$('extra').addEventListener('input', () => { try { localStorage.setItem('kt_extra', $('extra').value); } catch(e){} });
+$('vfmt').addEventListener('change', () => { try { localStorage.setItem('kt_vfmt', $('vfmt').value); } catch(e){} });
+loadGloss();
+function renderGl(){
+  const q = ($('gq').value||'').trim().toLowerCase();
+  const items = Object.entries(BASE).filter(([k,v]) => !q || k.includes(q) || v.toLowerCase().includes(q)).slice(0,300);
+  $('glist').innerHTML = items.map(([k,v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('') || '<div><span>Tiada padanan</span></div>';
+}
+$('gq').addEventListener('input', renderGl);
+const setStep = n => [1,2,3].forEach(i => { const s=$('s'+i); s.className = 'step' + (i<n ? ' done' : i===n ? ' on' : ''); });
+try { if (localStorage.getItem('kt_theme')==='light') document.documentElement.dataset.theme='light'; } catch(e){}
+$('theme').onclick = () => { const t = document.documentElement.dataset.theme==='light' ? 'dark' : 'light'; document.documentElement.dataset.theme=t; try{localStorage.setItem('kt_theme',t);}catch(e){} };
+document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => { document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('on')); a.classList.add('on'); }));
+let FILT = 'all';
+document.querySelectorAll('#filt button').forEach(b => b.onclick = () => { document.querySelectorAll('#filt button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); FILT=b.dataset.f; applyFilt(); });
+function applyFilt(){ document.querySelectorAll('#tb tr').forEach(tr => tr.style.display = (FILT==='chk' && tr.className==='g') ? 'none' : ''); }
+
+// ---------- CSV ----------
+function decode(buf){
+  const b = new Uint8Array(buf);
+  if (b[0]===0xFF && b[1]===0xFE) return [new TextDecoder('utf-16le').decode(buf),'utf-16'];
+  if (b[0]===0xFE && b[1]===0xFF) return [new TextDecoder('utf-16be').decode(buf),'utf-16'];
+  try { return [new TextDecoder('utf-8',{fatal:true}).decode(buf).replace(/^﻿/,''),'utf-8']; }
+  catch(e){ return [new TextDecoder('gb18030').decode(buf),'gb18030']; }
+}
+function parseCSV(t, d){
+  const rows=[]; let row=[], f='', q=false;
+  for (let i=0;i<t.length;i++){
+    const c=t[i];
+    if (q){ if (c==='"'){ if (t[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+    else if (c==='"') q=true;
+    else if (c===d){ row.push(f); f=''; }
+    else if (c==='\n' || c==='\r'){ if (c==='\r' && t[i+1]==='\n') i++; row.push(f); rows.push(row); row=[]; f=''; }
+    else f+=c;
+  }
+  if (f!=='' || row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+const cell = (v,d) => /["\r\n]/.test(v) || v.includes(d) ? '"'+v.replace(/"/g,'""')+'"' : v;
+const toCSV = (rows,d) => rows.map(r => r.map(v => cell(v,d)).join(d)).join('\r\n') + '\r\n';
+
+// ---------- terjemah ----------
+function segment(text){
+  const parts=[]; let i=0; const n=text.length;
+  while (i<n){
+    if (!CJK.test(text[i])){ let j=i; while (j<n && !CJK.test(text[j])) j++; parts.push(['x',text.slice(i,j)]); i=j; continue; }
+    let hit=null;
+    for (let L=Math.min(MAXLEN,n-i); L>0; L--){ const w=text.substr(i,L); if (G[w]){ hit=w; break; } }
+    if (hit){ parts.push(['g',hit]); i+=hit.length; }
+    else { if (parts.length && parts[parts.length-1][0]==='m') parts[parts.length-1][1]+=text[i]; else parts.push(['m',text[i]]); i++; }
+  }
+  // run Cina yang tidak lengkap dalam glosari -> hantar seluruh run ke model (lebih tepat dari cebisan)
+  const outp=[]; let run=[];
+  const flush=()=>{ if(!run.length) return; if(run.some(p=>p[0]==='m')) outp.push(['m',run.map(p=>p[1]).join('')]); else outp.push(...run); run=[]; };
+  for (const p of parts){ if (p[0]==='x'){ flush(); outp.push(p); } else run.push(p); }
+  flush();
+  return outp;
+}
+const MT = {};
+function compose(parts){
+  const w=[]; let used=false, miss=false;
+  for (const [k,t] of parts){
+    if (k==='g') w.push(G[t]);
+    else if (k==='m'){ const e=MT[t]; if (e){ w.push(e); used=true; } else { w.push('['+t+']'); miss=true; } }
+    else { const s=t.trim(); if (s) w.push(s); }
+  }
+  let o=w.join(' ').replace(/\s+([,.:;!?)\]])/g,'$1').replace(/([(\[])\s+/g,'$1').replace(/\s{2,}/g,' ').trim();
+  return [o, miss ? 'x' : used ? 'm' : 'g'];
+}
+
+// fail model dipecah <20MB supaya muat dalam GitHub; cantum semula di sini
+const _fetch = window.fetch.bind(window);
+let PARTS = null;
+window.fetch = async (url, opt) => {
+  const u = typeof url === 'string' ? url : url.url;
+  const m = u.match(/models\/opus-mt-zh-en\/onnx\/([^/?]+\.onnx)$/);
+  if (m){
+    PARTS = PARTS || await (await _fetch('models/opus-mt-zh-en/onnx/parts.json')).json();
+    const info = PARTS[m[1]];
+    if (info){
+      const bufs = [];
+      for (let p=0;p<info.parts;p++) bufs.push(await (await _fetch(`models/opus-mt-zh-en/onnx/${m[1]}.part${p}`)).arrayBuffer());
+      return new Response(new Blob(bufs), {status:200, headers:{'Content-Length':String(info.size),'Content-Type':'application/octet-stream'}});
+    }
+  }
+  return _fetch(url, opt);
+};
+
+async function getTranslator(){
+  if (translator) return translator;
+  status('Memuat model translate (kali pertama ~110 MB, lepas tu lebih cepat)...', true);
+  const { pipeline, env } = await import('./lib/transformers.min.js');
+  env.allowRemoteModels = false;
+  env.allowLocalModels = true;
+  env.localModelPath = new URL('models/', location.href).href;
+  env.backends.onnx.wasm.wasmPaths = new URL('lib/', location.href).href;
+  env.backends.onnx.wasm.numThreads = 1;
+  translator = await pipeline('translation', 'opus-mt-zh-en', { dtype: 'q8', device: 'wasm' });
+  return translator;
+}
+
+function status(t, busy, cls){ $('status').textContent = t; $('status').className = cls||''; $('bar').style.display = busy ? 'block' : 'none'; }
+function prog(p){ $('bar').firstElementChild.style.width = Math.round(p*100)+'%'; }
+
+async function run(){
+  $('run').disabled = true; ['dl','dlsemak','copy'].forEach(b => $(b).disabled = true); setStep(2);
+  try{
+    await loadGloss();
+function renderGl(){
+  const q = ($('gq').value||'').trim().toLowerCase();
+  const items = Object.entries(BASE).filter(([k,v]) => !q || k.includes(q) || v.toLowerCase().includes(q)).slice(0,300);
+  $('glist').innerHTML = items.map(([k,v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('') || '<div><span>Tiada padanan</span></div>';
+}
+$('gq').addEventListener('input', renderGl);
+const setStep = n => [1,2,3].forEach(i => { const s=$('s'+i); s.className = 'step' + (i<n ? ' done' : i===n ? ' on' : ''); });
+try { if (localStorage.getItem('kt_theme')==='light') document.documentElement.dataset.theme='light'; } catch(e){}
+$('theme').onclick = () => { const t = document.documentElement.dataset.theme==='light' ? 'dark' : 'light'; document.documentElement.dataset.theme=t; try{localStorage.setItem('kt_theme',t);}catch(e){} };
+document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => { document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('on')); a.classList.add('on'); }));
+let FILT = 'all';
+document.querySelectorAll('#filt button').forEach(b => b.onclick = () => { document.querySelectorAll('#filt button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); FILT=b.dataset.f; applyFilt(); });
+function applyFilt(){ document.querySelectorAll('#tb tr').forEach(tr => tr.style.display = (FILT==='chk' && tr.className==='g') ? 'none' : ''); }
+    const [txt, enc] = decode(await file.arrayBuffer());
+    const first = txt.split('\n',1)[0];
+    const d = (first.split('\t').length > first.split(',').length) ? '\t' : ',';
+    const rows = parseCSV(txt, d);
+    if (rows.length && rows[rows.length-1].length===1 && rows[rows.length-1][0]==='') rows.pop();
+    const hdr = rows[0].map(h => h.trim());
+    const ci = hdr.indexOf('Comment1'), ni = hdr.indexOf('Name');
+    if (ci < 0) throw new Error("Kolum 'Comment1' tiada dalam fail. Kolum: " + hdr.join(', '));
+    const vfmt = $('vfmt').value;
+
+    // kumpul frasa untuk model
+    const need = new Set();
+    for (const r of rows.slice(1)){
+      while (r.length < hdr.length) r.push('');
+      const c = (r[ci]||'').trim(), nm = ni>=0 ? (r[ni]||'').trim() : '';
+      if (hasCn(c) && !DONE_PAT.test(c)) segment(fw(c)).forEach(([k,t]) => k==='m' && need.add(t));
+      if (hasCn(nm) && vfmt!=='cn') segment(fw(nm)).forEach(([k,t]) => k==='m' && need.add(t));
+    }
+    const todo = [...need].filter(t => !MT[t]);
+    if (todo.length && $('useMt').checked){
+      try{
+        const tr = await getTranslator();
+        for (let i=0;i<todo.length;i++){
+          status(`Model menterjemah frasa ${i+1}/${todo.length} yang tiada dalam glosari...`, true); prog(i/todo.length);
+          const o = await tr(todo[i], { max_new_tokens: 64 });
+          let e = (o[0].translation_text||'').trim().replace(/[.。\s]+$/,'');
+          MT[todo[i]] = e ? e[0].toUpperCase()+e.slice(1) : '';
+        }
+      } catch(e){ console.error(e); status('Model tidak dapat dimuat ('+e.message+'). Teruskan dengan glosari sahaja.', false, 'err'); }
+    }
+
+    // proses
+    const view=[], sm=[['Baris Excel','Kolum','Cina','English (cadangan)','Sumber']];
+    let nTr=0, nKeep=0, nV=0, nChk=0;
+    rows.slice(1).forEach((r, k) => {
+      const idx = k+2, c=(r[ci]||'').trim(), nm = ni>=0 ? (r[ni]||'').trim() : '';
+      let res=c, src='', changed=false;
+      if (hasCn(c) && !DONE_PAT.test(c)){
+        const [e,s] = compose(segment(fw(c))); res = e ? `${c} (${e})` : c; src=s; nTr++; changed=true;
+        if (s!=='g'){ sm.push([idx,'Comment1',c,e, s==='x'?'TIADA':'Mesin']); nChk++; }
+      } else if (c) nKeep++;
+      if (hasCn(nm)){
+        let v = nm;
+        if (vfmt!=='cn'){ const [e,s]=compose(segment(fw(nm))); v = vfmt==='en' ? e : `${nm} (${e})`;
+          if (s!=='g'){ sm.push([idx,'Name',nm,e, s==='x'?'TIADA':'Mesin']); nChk++; if (src!=='x') src=s; } }
+        res = res ? res + `// V:${v}` : `// V:${v}`; nV++; changed=true; src = src||'g';
+      }
+      r[ci] = res;
+      if (changed) view.push([idx, nm, c, res, src]);
+    });
+
+    out = toCSV(rows, d);
+    semak = sm.length>1 ? toCSV(sm.map(r=>r.map(String)), ',') : null;
+    $('stats').innerHTML = [[rows.length-1,'Baris',''],[nTr,'Komen diterjemah','red'],[nKeep,'Kekal English','grn'],[nChk,'Perlu semak','yel']]
+      .map(([v,l,c]) => `<div class="kpi ${c} fade"><b>${v}</b><span>${l}</span></div>`).join('');
+    const esc = s => String(s).replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+    const lbl = {g:'Glosari',m:'Mesin',x:'Tiada'};
+    $('tb').innerHTML = view.map(([i,n,b,a,s]) => `<tr class="${s}"><td class="n">${i}</td><td class="n">${esc(n)}</td><td>${esc(b)}</td><td class="a">${esc(a)}</td><td><span class="tag ${s}">${lbl[s]}</span></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Tiada komen Cina dalam fail ini.</td></tr>';
+    applyFilt(); setStep(3);
+    $('dl').disabled = false; $('copy').disabled = false; $('dlsemak').disabled = !semak;
+    status(`SIAP · ${file.name} · ${nTr} komen diterjemah · ${nV} nama variable · ${nChk} perlu semak. Tekan "Download _Done.csv".`, false, 'ok');
+  } catch(e){ console.error(e); status('RALAT: '+e.message, false, 'err'); setStep(1); }
+  $('run').disabled = false;
+}
+
+function download(text, name){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿'+text], {type:'text/csv;charset=utf-8'}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+const baseName = () => file.name.replace(/\.csv$/i,'');
+function pick(f){ if (!f) return; file=f; out=null; $('run').disabled=false; ['dl','dlsemak','copy'].forEach(b=>$(b).disabled=true);
+  $('fn').textContent=f.name; $('fs').textContent=(f.size/1024).toFixed(1)+' KB'; $('fname').classList.add('show'); setStep(2);
+  status('Fail sedia. Tekan TRANSLATE.', false); }
+
+$('drop').onclick = () => $('file').click();
+$('file').onchange = e => pick(e.target.files[0]);
+$('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('on'); };
+$('drop').ondragleave = () => $('drop').classList.remove('on');
+$('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('on'); pick(e.dataTransfer.files[0]); };
+$('run').onclick = run;
+$('dl').onclick = () => download(out, baseName()+'_Done.csv');
+$('dlsemak').onclick = () => semak && download(semak, baseName()+'_Done_SEMAK.csv');
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(out); status('Disalin. Tampal dalam Notepad → Save As → nama_Done.csv, Encoding UTF-8.', false, 'ok'); } catch(e){ status('Copy gagal: '+e.message, false); } };
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+﻿Cina,English
+使能,Enable
+伺服使能,Servo Enable
+触发,Trigger
+停止,Stop
+急停,Emergency Stop
+错误,Error
+失败,Failed
+完成,Done
+暂停,Pause
+复位,Reset
+偏差,Deviation
+跟随,Following
+速度,Speed
+加速度,Acceleration
+减速度,Deceleration
+加速,Accel
+减速,Decel
+相对,Relative
+绝对,Absolute
+目标值,Target Value
+目标,Target
+定位,Positioning
+点动,Jog
+正转,Forward
+反转,Reverse
+模式,Mode
+设定,Set
+设置,Setting
+位置,Position
+直线,Linear
+回零,Homing
+回原点,Homing
+原点,Origin
+力矩,Torque
+扭矩,Torque
+启动,Start
+方向,Direction
+命令,Command
+指令,Command
+执行,Execute
+中止,Abort
+忙,Busy
+有效,Valid
+无效,Invalid
+气缸,Cylinder
+伸出,Extend
+缩回,Retract
+到位,In Position
+真空,Vacuum
+破真空,Vacuum Break
+吸盘,Suction Cup
+吸嘴,Nozzle
+安全光栅,Safety Light Curtain
+光栅,Light Curtain
+安全门,Safety Door
+门禁,Door Lock
+报警,Alarm
+故障,Fault
+警告,Warning
+手动,Manual
+自动,Auto
+运行,Run
+准备,Ready
+就绪,Ready
+上升,Up
+下降,Down
+前进,Forward
+后退,Backward
+左,Left
+右,Right
+前,Front
+后,Rear
+工位,Station
+电机,Motor
+马达,Motor
+伺服,Servo
+轴,Axis
+夹爪,Gripper
+夹紧,Clamp
+松开,Release
+打开,Open
+关闭,Close
+传感器,Sensor
+感应器,Sensor
+检测,Detect
+信号,Signal
+输入,Input
+输出,Output
+按钮,Button
+指示灯,Indicator Light
+蜂鸣器,Buzzer
+计数,Count
+计时,Timer
+时间,Time
+超时,Timeout
+延时,Delay
+当前,Current
+实际,Actual
+距离,Distance
+值,Value
+状态,Status
+允许,Permit
+禁止,Disable
+清除,Clear
+保存,Save
+读取,Read
+写入,Write
+数据,Data
+参数,Parameter
+上料,Loading
+下料,Unloading
+产品,Product
+有料,Material Present
+无料,No Material
+满料,Material Full
+缺料,Material Shortage
+物料,Material
+皮带,Belt
+输送线,Conveyor
+流水线,Production Line
+旋转,Rotate
+升降,Lift
+平移,Traverse
+横移,Traverse
+顶升,Jack Up
+阻挡,Stopper
+挡停,Stopper
+机械手,Manipulator
+机器人,Robot
+相机,Camera
+拍照,Capture
+视觉,Vision
+扫码,Scan Code
+条码,Barcode
+结果,Result
+合格,Pass
+不合格,Fail
+步,Step
+流程,Sequence
+初始化,Initialize
+请求,Request
+响应,Response
+通讯,Communication
+连接,Connect
+断开,Disconnect
+心跳,Heartbeat
+电压,Voltage
+电流,Electric Current
+温度,Temperature
+压力,Pressure
+流量,Flow
+极限,Limit
+正极限,Positive Limit
+负极限,Negative Limit
+限位,Limit
+软限位,Soft Limit
+正向,Positive
+负向,Negative
+启用,Enable
+停用,Disable
+完成标志,Done Flag
+标志,Flag
+使能信号,Enable Signal
+上电,Power On
+断电,Power Off
+电源,Power Supply
+机构,Mechanism
+张开,Open
+闭合,Close
+主轴,Spindle

@@ -1,0 +1,10 @@
+{
+ "decoder_model_merged_quantized.onnx": {
+  "parts": 3,
+  "size": 60212804
+ },
+ "encoder_model_quantized.onnx": {
+  "parts": 3,
+  "size": 52899742
+ }
+}
