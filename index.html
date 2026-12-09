@@ -290,7 +290,7 @@ code{font-family:var(--mono);background:var(--soft);border:1px solid var(--line)
       </label>
       <label class="chk"><input type="checkbox" id="useMt" checked> <span data-i="useMt"></span></label>
       <label class="chk"><input type="checkbox" id="engStyle" checked> <span data-i="engStyle"></span></label>
-      <div class="mem"><b id="memN">0</b><span data-i="memS"></span><button class="alt" id="memExp"><span data-i="memExp"></span></button><button class="alt" id="memClr"><span data-i="memClr"></span></button></div>
+      <div class="mem"><b id="memN">0</b><span data-i="memS"></span><button class="alt" id="memExp"><span data-i="memExp"></span></button><button class="alt" id="memImp"><span data-i="memImp"></span></button><input type="file" id="memFile" accept=".csv,text/csv,.txt" class="hide"><button class="alt" id="memClr"><span data-i="memClr"></span></button></div>
     </section>
   </div>
 
@@ -307,7 +307,7 @@ code{font-family:var(--mono);background:var(--soft);border:1px solid var(--line)
 const $ = id => document.getElementById(id);
 // ================= i18n =================
 const L = {
-en:{tagC:'Memory',tagCd:'saved from an earlier file, no model needed',editHint:'click any “After” cell to correct it; the fix is remembered',engStyle:'Engineering English (PLC terms, short Title Case)',memS:'phrases remembered in this browser. Remembered phrases skip the model, so the next files are faster.',memExp:'Export as glossary CSV',memClr:'Clear memory',tMemClr:'Memory cleared',tFix:'Correction saved',navT:'Translate',navG:'Glossary',navH:'Guide',lang:'Language',local:'Data stays on this PC',theme:'Switch theme',
+en:{tagC:'Memory',tagCd:'saved from an earlier file, no model needed',editHint:'click any “After” cell to correct it; the fix is remembered',engStyle:'Engineering English (PLC terms, short Title Case)',memS:'phrases remembered in this browser. Remembered phrases skip the model, so the next files are faster.',memExp:'Export as glossary CSV',memImp:'Import glossary CSV (replace)',cMemImp:'Replace the {old} remembered phrases with {n} phrases from this file?',tMemImp:'Imported {n} phrases. Press TRANSLATE again to apply.',tMemBad:'No Chinese found. In Excel use Save As > "CSV UTF-8 (Comma delimited)".',memClr:'Clear memory',tMemClr:'Memory cleared',tFix:'Correction saved',navT:'Translate',navG:'Glossary',navH:'Guide',lang:'Language',local:'Data stays on this PC',theme:'Switch theme',
  h1em:'Comment',heroP:'Import the Comments CSV from Sysmac Studio and get every Chinese comment with English added, in one click.',
  chip1:'Runs in your browser',chip2:'PLC glossary + offline AI',chip3:'Sysmac-ready CSV',
  st1:'Import',st2:'Translate',st3:'Download',impT:'Import file',impS:'Export Comments from Sysmac Studio (.csv), then drop it here.',
@@ -327,7 +327,7 @@ en:{tagC:'Memory',tagCd:'saved from an earlier file, no model needed',editHint:'
  sMt:'Model translating phrase {a}/{b} not in the glossary…',sMtFail:'Model could not load ({e}). Continuing with glossary only.',
  sDone:'DONE · {f} · {n} comments translated · {v} variable names · {c} need review.',sErr:'ERROR: {e}',sCopy:'Copied. Paste into Notepad → Save As name_Done.csv, Encoding UTF-8.',sCopyErr:'Copy failed: {e}',
  sNoCol:"Column 'Comment1' not found. Columns: {c}",tDone:'Translation complete!',tDl:'File downloaded',tReset:'Cleared, ready for a new file',sReset:'Cleared. Choose a new CSV file.'},
-zh:{tagC:'记忆',tagCd:'来自之前的文件，无需模型',editHint:'点击“翻译后”单元格即可修改，修改会被记住',engStyle:'工程英文（PLC 术语，简短首字母大写）',memS:'个短语已记在此浏览器中。已记住的短语不再使用模型，下次更快。',memExp:'导出为词汇表 CSV',memClr:'清除记忆',tMemClr:'记忆已清除',tFix:'修改已保存',navT:'翻译',navG:'词汇表',navH:'使用说明',lang:'语言',local:'数据仅保存在本机',theme:'切换主题',
+zh:{tagC:'记忆',tagCd:'来自之前的文件，无需模型',editHint:'点击“翻译后”单元格即可修改，修改会被记住',engStyle:'工程英文（PLC 术语，简短首字母大写）',memS:'个短语已记在此浏览器中。已记住的短语不再使用模型，下次更快。',memExp:'导出为词汇表 CSV',memImp:'导入词汇表 CSV(替换)',cMemImp:'用此文件中的 {n} 条短语替换已记住的 {old} 条短语?',tMemImp:'已导入 {n} 条短语。请再按一次翻译以套用。',tMemBad:'未找到中文。请在 Excel 中另存为 "CSV UTF-8(逗号分隔)"。',memClr:'清除记忆',tMemClr:'记忆已清除',tFix:'修改已保存',navT:'翻译',navG:'词汇表',navH:'使用说明',lang:'语言',local:'数据仅保存在本机',theme:'切换主题',
  h1em:'注释',heroP:'导入 Sysmac Studio 的注释 CSV，一键为所有中文注释添加英文。',
  chip1:'在浏览器中运行',chip2:'PLC 词汇表 + 离线 AI',chip3:'可直接导入 Sysmac',
  st1:'导入',st2:'翻译',st3:'下载',impT:'导入文件',impS:'从 Sysmac Studio 导出注释 (.csv)，然后拖到这里。',
@@ -347,7 +347,7 @@ zh:{tagC:'记忆',tagCd:'来自之前的文件，无需模型',editHint:'点击�
  sMt:'模型正在翻译词汇表中没有的短语 {a}/{b}…',sMtFail:'模型无法加载（{e}），仅使用词汇表继续。',
  sDone:'完成 · {f} · 已翻译 {n} 条注释 · {v} 个变量名 · {c} 条需要检查。',sErr:'错误：{e}',sCopy:'已复制。粘贴到记事本 → 另存为 name_Done.csv，编码 UTF-8。',sCopyErr:'复制失败：{e}',
  sNoCol:"找不到 'Comment1' 列。现有列：{c}",tDone:'翻译完成！',tDl:'文件已下载',tReset:'已清除，可以导入新文件',sReset:'已清除。请选择新的 CSV 文件。'},
-ms:{tagC:'Memori',tagCd:'disimpan dari fail sebelum, tak perlu model',editHint:'klik sel “Selepas” untuk betulkan; pembetulan diingat',engStyle:'English kejuruteraan (istilah PLC, Title Case ringkas)',memS:'frasa diingat dalam browser ini. Frasa yang diingat tak guna model, jadi fail seterusnya lebih cepat.',memExp:'Export jadi CSV glosari',memClr:'Kosongkan memori',tMemClr:'Memori dikosongkan',tFix:'Pembetulan disimpan',navT:'Translate',navG:'Glosari',navH:'Panduan',lang:'Bahasa',local:'Data kekal dalam PC',theme:'Tukar tema',
+ms:{tagC:'Memori',tagCd:'disimpan dari fail sebelum, tak perlu model',editHint:'klik sel “Selepas” untuk betulkan; pembetulan diingat',engStyle:'English kejuruteraan (istilah PLC, Title Case ringkas)',memS:'frasa diingat dalam browser ini. Frasa yang diingat tak guna model, jadi fail seterusnya lebih cepat.',memExp:'Export jadi CSV glosari',memImp:'Import CSV glosari (ganti)',cMemImp:'Ganti {old} frasa yang diingat dengan {n} frasa dari fail ini?',tMemImp:'{n} frasa diimport. Tekan TRANSLATE semula untuk guna.',tMemBad:'Tiada tulisan Cina dijumpai. Dalam Excel, guna Save As > "CSV UTF-8 (Comma delimited)".',memClr:'Kosongkan memori',tMemClr:'Memori dikosongkan',tFix:'Pembetulan disimpan',navT:'Translate',navG:'Glosari',navH:'Panduan',lang:'Bahasa',local:'Data kekal dalam PC',theme:'Tukar tema',
  h1em:'Komen',heroP:'Import CSV komen dari Sysmac Studio, dan dapatkan CSV dengan English untuk setiap komen Cina, dalam satu klik.',
  chip1:'Jalan dalam browser',chip2:'Glosari PLC + AI offline',chip3:'CSV sedia untuk Sysmac',
  st1:'Import',st2:'Translate',st3:'Download',impT:'Import fail',impS:'Export Comments dari Sysmac Studio (.csv), kemudian seret ke sini.',
@@ -567,6 +567,27 @@ $('tb').addEventListener('focusout', e => {
   toast(T('tFix'));
 });
 $('memExp').onclick = () => { const rows = [['Cina','English'], ...Object.entries(MEM)]; download(toCSV(rows, ','), 'glosari_tambahan.csv'); };
+// import an edited glossary CSV (Chinese,English) and REPLACE the remembered phrases
+$('memImp').onclick = () => { $('memFile').value = ''; $('memFile').click(); };
+$('memFile').onchange = async () => {
+  const f = $('memFile').files[0]; if (!f) return;
+  const buf = new Uint8Array(await f.arrayBuffer()); let txt;
+  if (buf[0] === 0xFF && buf[1] === 0xFE) txt = new TextDecoder('utf-16le').decode(buf);
+  else { try { txt = new TextDecoder('utf-8', {fatal:true}).decode(buf); } catch(e){ txt = new TextDecoder('gb18030').decode(buf); } }
+  txt = txt.replace(/^﻿/, '');
+  const first = txt.split(/\r?\n/)[0] || '';
+  const d = first.includes('\t') ? '\t' : (first.split(';').length > first.split(',').length ? ';' : ',');
+  const map = {};
+  for (const r of parseCSV(txt, d)) {
+    const cn = (r[0] || '').trim(), en = (r[1] || '').trim();
+    if (hasCn(cn) && en) map[fw(cn)] = en;
+  }
+  const n = Object.keys(map).length;
+  if (!n) { toast(T('tMemBad'), true); return; }
+  if (!confirm(T('cMemImp', {n, old: Object.keys(MEM).length}))) return;
+  MEM = map; for (const k in MT) delete MT[k]; memSave();
+  toast(T('tMemImp', {n}));
+};
 $('memClr').onclick = () => { MEM = {}; memSave(); toast(T('tMemClr')); };
 document.querySelectorAll('#filt button').forEach(b => b.onclick = () => { document.querySelectorAll('#filt button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); FILT=b.dataset.f; renderTable(); });
 
